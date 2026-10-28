@@ -3,46 +3,70 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Samsung PRISM | VLM-TAMP Robotic Manipulation Progress</title>
-  <meta name="description" content="Samsung PRISM Project Progress Update: VLM-TAMP ROS2 Implementation for Language-Guided Robotic Manipulation at SRM Institute of Science and Technology.">
+  <title>Samsung PRISM | VLM-TAMP Robotic Manipulation Progress Portal</title>
+  <meta name="description" content="Samsung PRISM Project Progress Update: Closed-Loop Decision & Recovery Architecture with Multi-Metric Evaluation Framework and Dynamic Target Selection for Language-Guided Robotic Manipulation at SRM Institute of Science and Technology.">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-  <!-- Top Header: Only Heading As Requested -->
+  <!-- Sticky Top Navigation Bar -->
+  <nav class="sticky-navbar">
+    <div class="nav-container">
+      <a href="#foundations" class="nav-brand">
+        <svg class="prism-icon" viewBox="0 0 24 24" width="20" height="20" style="fill: var(--primary);">
+          <path d="M12 2L2 22h20L12 2zm0 4.5l6.5 13H5.5L12 6.5z"/>
+        </svg>
+        <span>SAMSUNG PRISM <span style="font-weight: 400; color: var(--text-muted); font-size: 0.85em;">| SRMIST</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#foundations">Foundations</a></li>
+        <li><a href="#milestones">Past Milestones</a></li>
+        <li><a href="#current-update" class="highlight-nav">⭐ Current Updates (2 Runs)</a></li>
+        <li><a href="#target-selection-process">Target Selection (7 Steps)</a></li>
+        <li><a href="#closed-loop-arch">Architecture</a></li>
+        <li><a href="#metrics-framework">7 Metrics</a></li>
+        <li><a href="#metrics-synthesis">Synthesis &amp; Stack</a></li>
+        <li><a href="#demos">Demos (9)</a></li>
+        <li><a href="#matrix">T1–T12 Matrix</a></li>
+        <li><a href="#team">Team</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Executive Page Header -->
   <header class="page-header">
     <div class="container header-container">
       <div class="samsung-prism-badge">
         <svg class="prism-icon" viewBox="0 0 24 24">
           <path d="M12 2L2 22h20L12 2zm0 4.5l6.5 13H5.5L12 6.5z"/>
         </svg>
-        <span>SAMSUNG PRISM</span>
+        <span>SAMSUNG PRISM RESEARCH INITIATIVE</span>
       </div>
       <h1 class="main-title">
         VLM-TAMP: A ROS2 Implementation for Language-Guided Robotic Manipulation
       </h1>
       <p class="sub-title">
-        SRM Institute of Science and Technology • Department of CTECH &amp; Mechanical
+        SRM Institute of Science and Technology • Department of CTECH &amp; Mechanical Engineering
       </p>
     </div>
   </header>
 
   <main>
-    <!-- Section 1: Project Foundations (The 2 Uploaded Screenshots) -->
+    <!-- Section 1: Project Foundations & Initial Requirements -->
     <section id="foundations" class="section">
       <div class="container">
         <div class="section-header">
           <span class="section-tag">Initial Specifications</span>
-          <h2 class="section-title">Project Foundations & Scope</h2>
+          <h2 class="section-title">Project Foundations &amp; Scope</h2>
           <p class="section-desc">
-            Summary of the preliminary project proposal, problem statement, and deliverables defined in the initial Samsung PRISM requirements.
+            Summary of preliminary proposal, problem statements, and core deliverables established in the Samsung PRISM requirements.
           </p>
         </div>
 
         <div class="ss-grid">
           <!-- Slide 1 Card -->
           <div class="ss-card">
-            <div class="ss-preview" onclick="openMediaModal('project_overview_slide1.png', 'image', '[Samsung PRISM] Preliminary Discussion — VLM-TAMP: A ROS2 implementation for language-guided Robotic Manipulation (SRMIST CTECH & Mechanical)')">
+            <div class="ss-preview" onclick="openMediaModal('project_overview_slide1.png', 'image', '[Samsung PRISM] Preliminary Discussion — VLM-TAMP: A ROS2 implementation for language-guided Robotic Manipulation (SRMIST CTECH &amp; Mechanical)')">
               <img src="project_overview_slide1.png" alt="Samsung PRISM Preliminary Discussion Slide">
               <div class="ss-badge-overlay">Slide 1 • Preliminary Discussion</div>
               <div class="ss-click-hint">
@@ -82,7 +106,7 @@
 
           <!-- Slide 2 Card -->
           <div class="ss-card">
-            <div class="ss-preview" onclick="openMediaModal('worklet_requirements_slide2.png', 'image', 'Work-let Area Robotics — Problem Statement & Technical Expectations for ROS2 VLM-TAMP Stack')">
+            <div class="ss-preview" onclick="openMediaModal('worklet_requirements_slide2.png', 'image', 'Work-let Area Robotics — Problem Statement &amp; Technical Expectations for ROS2 VLM-TAMP Stack')">
               <img src="worklet_requirements_slide2.png" alt="Robotics Work-let Problem Statement Slide">
               <div class="ss-badge-overlay">Slide 2 • Work-let Requirements</div>
               <div class="ss-click-hint">
@@ -99,7 +123,7 @@
                 <span class="ss-pill success">ROS2 Native</span>
                 <span class="ss-pill">PDDLStream / MoveIt</span>
               </div>
-              <h3 class="ss-title">Problem Statement & Deliverables</h3>
+              <h3 class="ss-title">Problem Statement &amp; Deliverables</h3>
               <p class="ss-summary">
                 Build a ROS2-native, modular implementation of Vision-Language-Model-guided Task and Motion Planning (VLM-TAMP). Takes natural language prompts and scene state, produces semantic subgoals via VLM, enforces geometric feasibility via TAMP, and executes with dynamic replanning.
               </p>
@@ -123,14 +147,14 @@
       </div>
     </section>
 
-    <!-- Section 2: Progress Worked On Till Now -->
+    <!-- Section 2: Historical Sprint Recap: Phases 1 to 4 -->
     <section id="milestones" class="section alt-bg">
       <div class="container">
         <div class="section-header">
-          <span class="section-tag">Progress Roadmap</span>
-          <h2 class="section-title">What We Have Worked On Till Now</h2>
+          <span class="section-tag" style="background: #e2e8f0; color: #475569;">Historical Sprint Recap • Phases 1 – 4 (Completed)</span>
+          <h2 class="section-title">Past Work &amp; Milestone Progression</h2>
           <p class="section-desc">
-            Milestones completed from initial baseline manipulation to dynamic world modeling and closed-loop replanning.
+            A quick recap of our past work: from initial baseline pick-and-place manipulation to semantic scene graphs, dynamic replanning architecture, and kitchen world upgrades.
           </p>
         </div>
 
@@ -139,18 +163,18 @@
           <div class="phase-card">
             <div class="phase-header">
               <span class="phase-number">Phase 1</span>
-              <span class="phase-status completed">✓ Completed</span>
+              <span class="phase-status completed">✓ Past Work</span>
             </div>
             <h3 class="phase-title">Baseline Manipulation in Kitchen World</h3>
             <p class="phase-desc">
-              Validated the baseline VLM-TAMP pipeline across realistic kitchen manipulation tasks using TIAGo bot and PR2 mobile manipulators.
+              Validated baseline open-loop VLM-TAMP manipulation across kitchen scenarios with TIAGo bot and PR2 mobile manipulators.
             </p>
             <ul class="phase-items">
               <li><span>✓</span> Scissors pick-and-place operation</li>
               <li><span>✓</span> Cabbage retrieval from refrigerator</li>
               <li><span>✓</span> Chicken leg grasp and counter placement</li>
               <li><span>✓</span> Bottle grasp and relocation</li>
-              <li><span>✓</span> Custom 4-Room World Model with human dynamic obstacles</li>
+              <li><span>✓</span> 4-Room World Model with human obstacles</li>
             </ul>
           </div>
 
@@ -158,17 +182,17 @@
           <div class="phase-card">
             <div class="phase-header">
               <span class="phase-number">Phase 2</span>
-              <span class="phase-status completed">✓ Completed</span>
+              <span class="phase-status completed">✓ Past Work</span>
             </div>
-            <h3 class="phase-title">World Model & Scene Graph Integration</h3>
+            <h3 class="phase-title">World Model &amp; Scene Graph Integration</h3>
             <p class="phase-desc">
-              Created real-time PyBullet runtime synchronization to maintain physical pose tracking, entity classification, and dynamic topological relationships.
+              Implemented PyBullet runtime synchronization to maintain physical pose tracking, entity classification, and dynamic topological relationships.
             </p>
             <ul class="phase-items">
               <li><span>✓</span> Scene Graph node creation &amp; tracking</li>
-              <li><span>✓</span> Semantic entity states: Cabbage, Chicken Leg, Fork, etc.</li>
-              <li><span>✓</span> Relationship updater: <code>HOLDS</code>, <code>SUPPORTS</code>, <code>CONTAINS</code></li>
-              <li><span>✓</span> Event manager: <code>OBJECT_MOVED</code>, <code>OBJECT_PICKED</code>, <code>OBJECT_DROPPED</code></li>
+              <li><span>✓</span> Semantic entity states (Cabbage, Utensils)</li>
+              <li><span>✓</span> Relations: <code>HOLDS</code>, <code>SUPPORTS</code>, <code>CONTAINS</code></li>
+              <li><span>✓</span> Event manager: <code>OBJECT_MOVED</code>, <code>OBJECT_DROPPED</code></li>
               <li><span>✓</span> Natural language chatbot interface integration</li>
             </ul>
           </div>
@@ -177,35 +201,35 @@
           <div class="phase-card">
             <div class="phase-header">
               <span class="phase-number">Phase 3</span>
-              <span class="phase-status completed">✓ Completed</span>
+              <span class="phase-status completed">✓ Past Work</span>
             </div>
             <h3 class="phase-title">Dynamic Replanning Architecture</h3>
             <p class="phase-desc">
-              Designed the closed loop between physical environment disturbances, plan invalidation, and automated recovery trajectory generation.
+              Constructed the initial bridge connecting physical environment disturbances with automated recovery trajectory re-planning.
             </p>
             <ul class="phase-items">
               <li><span>✓</span> Dynamic replanner bridge to PDDLStream agent</li>
               <li><span>✓</span> Environment B Stress Test: 0.0000m recovery error</li>
-              <li><span>✓</span> Disturbance events: <code>OBJECT_MOVED</code>, <code>OBJECT_DROPPED</code></li>
+              <li><span>✓</span> Perturbation triggers: <code>OBJECT_MOVED</code></li>
               <li><span>✓</span> Dynamic recovery waypoint synthesis logic</li>
             </ul>
           </div>
 
           <!-- Phase 4 -->
-          <div class="phase-card" style="border-color: rgba(0, 87, 255, 0.4); box-shadow: 0 4px 16px rgba(0, 87, 255, 0.08);">
+          <div class="phase-card">
             <div class="phase-header">
-              <span class="phase-number" style="color: var(--primary);">Phase 4 (Latest)</span>
-              <span class="phase-status" style="background: var(--primary-subtle); color: var(--primary); border: 1px solid rgba(0, 87, 255, 0.25);">⭐ Tested Last Week</span>
+              <span class="phase-number">Phase 4</span>
+              <span class="phase-status completed">✓ Past Sprint</span>
             </div>
-            <h3 class="phase-title">New Kitchen World &amp; Replanning Testing</h3>
+            <h3 class="phase-title">Kitchen World Upgrade &amp; Replanning</h3>
             <p class="phase-desc">
-              Constructed the upgraded PyBullet Kitchen World environment and completed stress testing of the dynamic replanning runtime loop.
+              Constructed the upgraded PyBullet Kitchen World environment and completed initial dynamic replanning validation with <code>replanning.webm</code>.
             </p>
             <ul class="phase-items">
               <li><span>✓</span> Upgraded Kitchen World (appliances &amp; stations)</li>
-              <li><span>✓</span> DynamicReplanner hook in PDDLStream agent</li>
+              <li><span>✓</span> Direct runtime hook in <code>pddlstream_agent.py</code></li>
               <li><span>✓</span> In-flight disturbance testing with debouncing</li>
-              <li><span>✓</span> Zero-divergence recovery in cabbage log</li>
+              <li><span>✓</span> Zero-divergence recovery in cabbage runtime log</li>
               <li><span>✓</span> Captured demonstration: <code>replanning.webm</code></li>
             </ul>
           </div>
@@ -213,183 +237,1087 @@
       </div>
     </section>
 
-    <!-- Section: Last Week Update: New Kitchen World & Dynamic Replanning Testing -->
-    <section id="latest-update" class="section">
+    <!-- Section 3: ⭐ CURRENT UPDATES — Active Sprint (October 2026: Run 1 & Run 2) -->
+    <section id="current-update" class="section">
       <div class="container">
         <div class="section-header">
-          <span class="section-tag" style="background: #eff6ff; color: #0057ff; border: 1px solid rgba(0,87,255,0.25);">Latest Sprint Update</span>
-          <h2 class="section-title">New Kitchen World &amp; Dynamic Replanning Testing</h2>
+          <span class="section-tag" style="background: #eff6ff; color: #0057ff; border: 1px solid rgba(0,87,255,0.3); font-weight: 800;">⭐ Active Current Sprint • October 2026</span>
+          <h2 class="section-title">Current Major Updates: Dynamic Replanning &amp; Target Selection</h2>
           <p class="section-desc">
-            Progress completed over the past week: Construction of our upgraded 3D Kitchen World simulation environment and full end-to-end testing of the dynamic replanning recovery loop.
+            Two active experimental runs evaluating closed-loop disturbance recovery and multi-target adaptive navigation under dynamic moving obstacles.
           </p>
         </div>
 
-        <div class="latest-update-container">
-          <!-- Left: Video Demo -->
-          <div class="latest-video-pane">
-            <div class="latest-video-player" onclick="openMediaModal('replanning.webm', 'video', 'Last Week Update: Live Dynamic Replanning testing in the newly created Kitchen World environment with obstacle disturbance injection.')">
-              <video preload="metadata" muted playsinline loop onmouseover="this.play()" onmouseout="this.pause()">
-                <source src="replanning.webm" type="video/webm">
-              </video>
-              <div class="latest-video-badge">
-                <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#22c55e;"></span>
-                TEST RECORDING • 7.3 MB
+        <!-- Sprint Run Switcher Tabs -->
+        <div class="sprint-run-tabs">
+          <button class="run-tab-btn active" onclick="switchRunTab('run2', this)">
+            <span class="pulse-dot"></span>
+            ⭐ Latest: Run 2 (Dynamic Target Selection &amp; Bottle Pickup)
+          </button>
+          <button class="run-tab-btn" onclick="switchRunTab('run1', this)">
+            Run 1 (Cabbage Disturbance Recovery)
+          </button>
+          <button class="run-tab-btn" onclick="switchRunTab('all', this)">
+            View Both Runs
+          </button>
+        </div>
+
+        <div class="dual-runs-container">
+          <!-- Featured Run 2: Dynamic Target Selection & Obstacle Avoidance (Bottle Pickup) -->
+          <div class="current-hero-card sprint-run-card" data-run="run2" style="border: 2px solid rgba(0, 87, 255, 0.45); box-shadow: 0 12px 36px rgba(0, 87, 255, 0.14);">
+            <div class="current-hero-grid">
+              <!-- Left: Video Demo -->
+              <div class="current-video-box">
+                <video controls autoplay muted playsinline loop poster="new_2_poster.jpg" style="width: 100%; height: 100%; object-fit: cover;">
+                  <source src="new_2.mp4" type="video/mp4">
+                  <source src="new_2.webm" type="video/webm">
+                  <source src="new 2.webm" type="video/webm">
+                  Your browser does not support HTML5 video.
+                </video>
+                <div class="current-pulse-badge" style="border-color: rgba(0, 87, 255, 0.4); color: #38bdf8;">
+                  <span class="pulse-dot" style="background: #38bdf8; box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.7);"></span>
+                  ⭐ LATEST UPLOAD • RUN 2 (BOTTLE PICKUP)
+                </div>
               </div>
-              <div class="video-overlay-play">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+
+              <!-- Right: Content & Telemetry -->
+              <div class="current-hero-content">
+                <div>
+                  <div class="latest-badge-row">
+                    <span class="ss-pill primary" style="background:#0057ff; color:#ffffff;">⭐ Newest Upload</span>
+                    <span class="ss-pill success">Dynamic Target Selection</span>
+                    <span class="ss-pill">Moving Human &amp; Cube</span>
+                    <span class="ss-pill">Bottle Pickup</span>
+                  </div>
+                  <h3 class="latest-title">Dynamic Target Selection &amp; Obstacle Avoidance (Run 2)</h3>
+                  <p class="latest-desc">
+                    In this active experimental run, the PR2 mobile manipulator must reach the kitchen counter to pick up a bottle while a moving human and dynamic cube navigate across the scene. The robot defines candidate approach poses (Target 1 &amp; Target 2), evaluates real-time obstacle proximity and path clearance, compares travel cost vs. safety risk, dynamically switches to the safest target when an approach is blocked, and proceeds to successful bottle pickup!
+                  </p>
+
+                  <!-- Telemetry Row -->
+                  <div class="telemetry-row">
+                    <div class="telemetry-item">
+                      <span class="telemetry-val">2 Poses</span>
+                      <span class="telemetry-lbl">Candidate Targets</span>
+                    </div>
+                    <div class="telemetry-item">
+                      <span class="telemetry-val">Human+Cube</span>
+                      <span class="telemetry-lbl">Moving Obstacles</span>
+                    </div>
+                    <div class="telemetry-item">
+                      <span class="telemetry-val">&gt; 0.45m</span>
+                      <span class="telemetry-lbl">Safe Clearance</span>
+                    </div>
+                    <div class="telemetry-item">
+                      <span class="telemetry-val" style="color: #16a34a;">100%</span>
+                      <span class="telemetry-lbl">Bottle Pickup</span>
+                    </div>
+                  </div>
+
+                  <div style="background: #eff6ff; border: 1px solid rgba(0,87,255,0.25); border-radius: 8px; padding: 0.85rem 1.15rem; font-size: 0.86rem; color: #1e40af; line-height: 1.5;">
+                    <strong>Expected Outcome:</strong> The PR2 dynamically chooses between alternative counter approach positions, adapts its navigation trajectory to moving obstacles in real time, and proceeds to bottle pickup.
+                  </div>
+                </div>
+
+                <div class="latest-meta-bar" style="margin-top: 1.25rem;">
+                  <button class="latest-action-btn" onclick="openMediaModal('new_2.mp4', 'video', 'Current Update Run 2: Dynamic Target Selection and Obstacle Avoidance for Bottle Pickup with Moving Human and Dynamic Cube.')">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                    Enlarge Cinema View
+                  </button>
+                  <a href="#target-selection-process" class="ss-pill primary" style="font-size: 0.82rem; padding: 0.45rem 1rem;">View 7-Step Process &darr;</a>
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- Right: Technical Details -->
-          <div class="latest-content-pane">
-            <div>
-              <div class="latest-badge-row">
-                <span class="ss-pill primary">New Kitchen World</span>
-                <span class="ss-pill success">Dynamic Replanning Tested</span>
-                <span class="ss-pill">Sprint: Past Week</span>
-              </div>
-              <h3 class="latest-title">Upgraded Kitchen World &amp; Live Replanner Validation</h3>
-              <p class="latest-desc">
-                We developed an expanded PyBullet kitchen environment featuring multi-tier storage, appliances, and dynamic objects, then validated our closed-loop replanning pipeline by introducing perturbations during task execution.
-              </p>
-
-              <ul class="latest-features-list">
-                <li class="latest-feature-item">
-                  <div class="latest-feature-icon">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                  </div>
-                  <div>
-                    <strong>New Kitchen World Environment:</strong> Built high-fidelity simulation model with articulated entities (refrigerator, dishwasher, braiser body/lid, tabletop stations) and verified collision-free approach paths.
-                  </div>
-                </li>
-                <li class="latest-feature-item">
-                  <div class="latest-feature-icon">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                  </div>
-                  <div>
-                    <strong>Direct Runtime Hook in Agent:</strong> Integrated the <code>DynamicReplanner</code> directly inside <code>pddlstream_agent.py</code>, allowing real-time event checks at every action step without interrupting process control.
-                  </div>
-                </li>
-                <li class="latest-feature-item">
-                  <div class="latest-feature-icon">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                  </div>
-                  <div>
-                    <strong>Perturbation &amp; Recovery Testing:</strong> Tested dynamic target shifts and obstacle insertions. The system triggers <code>OBJECT_MOVED</code>, suspends the obsolete trajectory, resynthesizes subgoals via FastDownward, and recovers cleanly.
-                  </div>
-                </li>
-              </ul>
-            </div>
-
-            <div class="latest-meta-bar">
-              <div class="latest-metrics-group">
-                <div class="latest-metric-col">
-                  <span class="latest-metric-val">100%</span>
-                  <span class="latest-metric-lbl">Recovery Success</span>
-                </div>
-                <div class="latest-metric-col">
-                  <span class="latest-metric-val">0.037s</span>
-                  <span class="latest-metric-lbl">Replan Latency</span>
-                </div>
-                <div class="latest-metric-col">
-                  <span class="latest-metric-val">0.000m</span>
-                  <span class="latest-metric-lbl">Target Offset</span>
+          <!-- Featured Run 1: Autonomous Disturbance Recovery (Cabbage) -->
+          <div class="current-hero-card sprint-run-card" data-run="run1">
+            <div class="current-hero-grid">
+              <!-- Left: Video Demo -->
+              <div class="current-video-box">
+                <video controls autoplay muted playsinline loop poster="new_1_poster.jpg" style="width: 100%; height: 100%; object-fit: cover;">
+                  <source src="new_1.mp4" type="video/mp4">
+                  <source src="new 1 .mp4" type="video/mp4">
+                  Your browser does not support HTML5 video.
+                </video>
+                <div class="current-pulse-badge">
+                  <span class="pulse-dot"></span>
+                  ACTIVE SPRINT • RUN 1 (CABBAGE RECOVERY)
                 </div>
               </div>
-              <button class="latest-action-btn" onclick="openMediaModal('replanning.webm', 'video', 'Last Week Update: Live Dynamic Replanning testing in the new Kitchen World simulation with in-flight disturbance recovery.')">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                Watch Recording
-              </button>
+
+              <!-- Right: Content & Telemetry -->
+              <div class="current-hero-content">
+                <div>
+                  <div class="latest-badge-row">
+                    <span class="ss-pill primary">Run 1</span>
+                    <span class="ss-pill success">In-Flight Perturbation</span>
+                    <span class="ss-pill">FastDownward Replan</span>
+                    <span class="ss-pill">Cabbage Placement</span>
+                  </div>
+                  <h3 class="latest-title">In-Flight Disturbance Recovery &amp; Decision Metrics (Run 1)</h3>
+                  <p class="latest-desc">
+                    In this active experimental run, the PR2 robot is executing an autonomous cabbage retrieval task. At <strong style="color:var(--text-main);">t = 0.40s</strong>, an exogenous physical disturbance moves the target cabbage. The dynamic Scene Graph registers <code>OBJECT_MOVED</code>, the Decision Engine evaluates geometric obstacle distance and path clearance, synthesizes a new collision-free trajectory via PDDLStream, and successfully delivers the cabbage to the counter!
+                  </p>
+
+                  <!-- Telemetry Row -->
+                  <div class="telemetry-row">
+                    <div class="telemetry-item">
+                      <span class="telemetry-val">0.33s</span>
+                      <span class="telemetry-lbl">Detection Latency</span>
+                    </div>
+                    <div class="telemetry-item">
+                      <span class="telemetry-val">3.50s</span>
+                      <span class="telemetry-lbl">Replan Latency</span>
+                    </div>
+                    <div class="telemetry-item">
+                      <span class="telemetry-val">0.42m</span>
+                      <span class="telemetry-lbl">Path Clearance</span>
+                    </div>
+                    <div class="telemetry-item">
+                      <span class="telemetry-val" style="color: #16a34a;">100%</span>
+                      <span class="telemetry-lbl">Recovery (Success)</span>
+                    </div>
+                  </div>
+
+                  <div class="upcoming-notice-banner" style="margin-top: 0.75rem;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    <div>
+                      <strong>Multi-Trial Evaluation:</strong> Combined with Run 2 above, our system now validates both in-flight target shifts and moving dynamic obstacle avoidance in the same shared Kitchen World!
+                    </div>
+                  </div>
+                </div>
+
+                <div class="latest-meta-bar" style="margin-top: 1.25rem;">
+                  <button class="latest-action-btn" onclick="openMediaModal('new_1.mp4', 'video', 'Current Update Run 1: Autonomous Disturbance Recovery and Decision Metrics on PR2 in Upgraded PyBullet Kitchen World.')">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                    Enlarge Cinema View
+                  </button>
+                  <a href="#closed-loop-arch" class="ss-pill primary" style="font-size: 0.82rem; padding: 0.45rem 1rem;">Inspect Architecture &darr;</a>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 3: Video Demonstrations -->
+    <!-- Dedicated Section: 7-Step Dynamic Target Selection Process -->
+    <section id="target-selection-process" class="section alt-bg">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" style="background: #eff6ff; color: #0057ff; border: 1px solid rgba(0,87,255,0.25);">Algorithmic Walkthrough</span>
+          <h2 class="section-title">Dynamic Target Selection &amp; Obstacle Avoidance Process</h2>
+          <p class="section-desc">
+            Detailed breakdown of the 7-step decision-and-planning loop executed in Run 2 for adaptive counter approach and bottle pickup.
+          </p>
+        </div>
+
+        <div class="process-steps-container">
+          <div class="process-steps-grid">
+            <!-- Step 1 -->
+            <div class="process-step-card">
+              <div class="process-step-num">1</div>
+              <h4 class="process-step-title">Define Candidate Targets</h4>
+              <p class="process-step-desc">
+                Two approach positions, <strong>Target 1</strong> and <strong>Target 2</strong>, are defined near the kitchen counter where the bottle is located, providing redundant topological approach vectors.
+              </p>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="process-step-card">
+              <div class="process-step-num">2</div>
+              <h4 class="process-step-title">Monitor the Environment</h4>
+              <p class="process-step-desc">
+                The PR2 mobile base and sensor nodes continuously observe the changing 3D coordinates of the <strong>moving human</strong> and <strong>dynamic cube</strong> within the simulated kitchen.
+              </p>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="process-step-card">
+              <div class="process-step-num">3</div>
+              <h4 class="process-step-title">Evaluate Target Safety</h4>
+              <p class="process-step-desc">
+                The system queries PyBullet for obstacle proximity, safety clearance ($C_{\text{path}}$), and verifies whether a collision-free kinematic trajectory exists to each candidate approach pose.
+              </p>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="process-step-card">
+              <div class="process-step-num">4</div>
+              <h4 class="process-step-title">Compare Target Costs</h4>
+              <p class="process-step-desc">
+                Evaluates available paths based on a multi-objective cost trade-off combining travel distance ($d_{\text{travel}}$) and dynamic safety risk:
+                <code style="font-size:0.75rem; display:block; margin-top:0.35rem;">Cost(T) = w_d·dist + w_s·(1/clearance)</code>
+              </p>
+            </div>
+
+            <!-- Step 5 -->
+            <div class="process-step-card">
+              <div class="process-step-num">5</div>
+              <h4 class="process-step-title">Select the Best Target</h4>
+              <p class="process-step-desc">
+                The PR2 selects the safest reachable target. If one target approach vector is obstructed by the human or cube, it dynamically prefers the alternative target approach.
+              </p>
+            </div>
+
+            <!-- Step 6 -->
+            <div class="process-step-card">
+              <div class="process-step-num">6</div>
+              <h4 class="process-step-title">Navigate &amp; Re-evaluate</h4>
+              <p class="process-step-desc">
+                The PR2 follows the planned path while obstacles continue moving. If conditions change mid-navigation, the system reassesses the candidate targets and can switch in-flight to a safer alternative.
+              </p>
+            </div>
+
+            <!-- Step 7 -->
+            <div class="process-step-card" style="border: 2px solid rgba(22, 163, 74, 0.4); background: #f0fdf4;">
+              <div class="process-step-num" style="background:#22c55e; color:#ffffff;">7</div>
+              <h4 class="process-step-title" style="color: #166534;">Bottle Pickup Execution</h4>
+              <p class="process-step-desc" style="color: #166534;">
+                After safely reaching the selected approach position, the PR2 moves its arm toward the bottle, computes IK grasp closure, locks the gripper, and successfully lifts the bottle from the counter.
+              </p>
+            </div>
+          </div>
+
+          <!-- Expected Outcome Banner -->
+          <div class="expected-outcome-banner">
+            <div style="font-size: 2.25rem; line-height: 1;">🎯</div>
+            <div>
+              <h4>Expected Outcome Verified in Simulation</h4>
+              <p>
+                The PR2 dynamically chooses between alternative counter approach positions, adapts its navigation trajectory to moving obstacles in real time, and proceeds safely to bottle pickup without collision.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: The 13-Stage Overall System Architecture -->
+    <section id="closed-loop-arch" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">System Engineering</span>
+          <h2 class="section-title">Overall System Architecture</h2>
+          <p class="section-desc">
+            The complete multi-tiered pipeline transforming high-level natural language intent into dynamic, disturbance-resilient manipulation trajectories.
+          </p>
+        </div>
+
+        <div class="arch-pipeline-container">
+          <div class="pipeline-flow">
+            <!-- 1. Natural Language Goal -->
+            <div class="pipe-step">
+              <span class="pipe-badge">Stage 1</span>
+              <div>
+                <div class="pipe-title">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                  Natural Language Goal
+                </div>
+                <div class="pipe-desc">Human intent (e.g., <em>"Navigate to kitchen counter and pick up the water bottle"</em>).</div>
+              </div>
+            </div>
+
+            <div class="pipe-arrow-down"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg></div>
+
+            <!-- 2. VLM / Task Understanding -->
+            <div class="pipe-step">
+              <span class="pipe-badge">Stage 2</span>
+              <div>
+                <div class="pipe-title">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                  VLM / Task Understanding Layer
+                </div>
+                <div class="pipe-desc">Vision-Language Model parses semantics, identifies relevant objects, and extracts relational intent.</div>
+              </div>
+            </div>
+
+            <div class="pipe-arrow-down"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg></div>
+
+            <!-- 3. Task / Subgoal -->
+            <div class="pipe-step">
+              <span class="pipe-badge">Stage 3</span>
+              <div>
+                <div class="pipe-title">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+                  Task / Subgoal Decomposition
+                </div>
+                <div class="pipe-desc">Translates free-form intent into formal symbolic predicates (e.g., <code>At(robot, Counter_T1 | Counter_T2)</code> &rarr; <code>Holding(robot, bottle)</code>).</div>
+              </div>
+            </div>
+
+            <div class="pipe-arrow-down"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg></div>
+
+            <!-- 4. PDDLStream -->
+            <div class="pipe-step">
+              <span class="pipe-badge">Stage 4</span>
+              <div>
+                <div class="pipe-title">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                  PDDLStream Interface
+                </div>
+                <div class="pipe-desc">Bridges discrete high-level symbolic actions with continuous kinematic stream samplers.</div>
+              </div>
+            </div>
+
+            <div class="pipe-arrow-down"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg></div>
+
+            <!-- 5. TAMP Planner Subsystems -->
+            <div class="pipe-step subsystem-block">
+              <div style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+                <div class="pipe-title" style="color: var(--primary);">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                  TAMP Planner (Task &amp; Motion Planning Subsystems)
+                </div>
+                <span class="pipe-badge">Stage 5</span>
+              </div>
+              <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.65rem; width: 100%; margin-top: 0.5rem;">
+                <div style="background:#ffffff; border:1px solid var(--border-light); padding:0.6rem; border-radius:6px; font-size:0.8rem;">
+                  <strong>• Symbolic Planning:</strong> FastDownward A* heuristic search on PDDL predicates
+                </div>
+                <div style="background:#ffffff; border:1px solid var(--border-light); padding:0.6rem; border-radius:6px; font-size:0.8rem;">
+                  <strong>• IK / Grasp Generation:</strong> Inverse kinematics solving gripper reachability
+                </div>
+                <div style="background:#ffffff; border:1px solid var(--border-light); padding:0.6rem; border-radius:6px; font-size:0.8rem;">
+                  <strong>• Motion Planning:</strong> Continuous RRT trajectory generation for base &amp; arm
+                </div>
+                <div style="background:#ffffff; border:1px solid var(--border-light); padding:0.6rem; border-radius:6px; font-size:0.8rem;">
+                  <strong>• Collision Checking:</strong> Continuous collision queries against static and dynamic meshes
+                </div>
+              </div>
+            </div>
+
+            <div class="pipe-arrow-down"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg></div>
+
+            <!-- 6. Robot -->
+            <div class="pipe-step">
+              <span class="pipe-badge">Stage 6</span>
+              <div>
+                <div class="pipe-title">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"></rect><circle cx="12" cy="5" r="2"></circle><path d="M12 7v4"></path><line x1="8" y1="16" x2="8" y2="16"></line><line x1="16" y1="16" x2="16" y2="16"></line></svg>
+                  Robot Execution Layer
+                </div>
+                <div class="pipe-desc">Willow Garage PR2 Mobile Manipulator / PAL Robotics TIAGo bot executing low-level motor trajectories.</div>
+              </div>
+            </div>
+
+            <div class="pipe-arrow-down"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg></div>
+
+            <!-- 7. Environment -->
+            <div class="pipe-step" style="background: #faf5ff; border-color: rgba(147, 51, 234, 0.3);">
+              <span class="pipe-badge" style="background: rgba(147, 51, 234, 0.15); color: #7e22ce;">Stage 7</span>
+              <div>
+                <div class="pipe-title" style="color: #7e22ce;">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+                  Physical Environment (PyBullet Simulator)
+                </div>
+                <div class="pipe-desc">Realistic Kitchen World: Cabbage, Bottle, Tabletop counters, moving human obstacles, and dynamic cubes.</div>
+              </div>
+            </div>
+
+            <div class="pipe-arrow-down"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg></div>
+
+            <!-- 8. Scene Graph -->
+            <div class="pipe-step">
+              <span class="pipe-badge">Stage 8</span>
+              <div>
+                <div class="pipe-title">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+                  Dynamic Scene Graph (World Model)
+                </div>
+                <div class="pipe-desc">Live semantic graph continuously tracking physical bodies, 3D poses, and topological relations (<code>HOLDS</code>, <code>SUPPORTS</code>, <code>CONTAINS</code>).</div>
+              </div>
+            </div>
+
+            <div class="pipe-arrow-down"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg></div>
+
+            <!-- 9. Event Detection -->
+            <div class="pipe-step">
+              <span class="pipe-badge">Stage 9</span>
+              <div>
+                <div class="pipe-title">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                  Event Detection Layer (GraphUpdater)
+                </div>
+                <div class="pipe-desc">Compares physical body states against expected predicates; fires <code>OBJECT_MOVED</code>, <code>OBJECT_DROPPED</code>, or <code>TARGET_BLOCKED</code> events.</div>
+              </div>
+            </div>
+
+            <div class="pipe-arrow-down"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg></div>
+
+            <!-- 10. Decision State -->
+            <div class="pipe-step" style="border-left: 4px solid var(--accent-amber);">
+              <span class="pipe-badge" style="background: var(--accent-amber-subtle); color: var(--accent-amber);">Stage 10</span>
+              <div>
+                <div class="pipe-title">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                  Quantitative Decision State
+                </div>
+                <div class="pipe-desc">Aggregates multi-factor measurable telemetry: <strong>Obstacle Distance</strong>, <strong>Path Clearance</strong>, <strong>Displacement Delta</strong>, and <strong>Target Availability</strong>.</div>
+              </div>
+            </div>
+
+            <div class="pipe-arrow-down"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg></div>
+
+            <!-- 11. Decision Engine -->
+            <div class="pipe-step" style="border-left: 4px solid var(--primary);">
+              <span class="pipe-badge">Stage 11</span>
+              <div>
+                <div class="pipe-title">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                  Decision Engine (Policy Evaluation)
+                </div>
+                <div class="pipe-desc">Evaluates risk level and outputs actionable command: <code>CONTINUE</code> (safe) | <code>REPLAN</code> (trajectory invalidated) | <code>RECOVERY</code> (goal recovery mode).</div>
+              </div>
+            </div>
+
+            <div class="pipe-arrow-down"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg></div>
+
+            <!-- 12. Dynamic Replanning & Feedback Loop -->
+            <div class="pipe-step feedback-loop">
+              <span class="pipe-badge" style="background:#22c55e; color:#ffffff;">Stage 12 &amp; 13</span>
+              <div>
+                <div class="pipe-title" style="color: #166534;">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                  Dynamic Replanning &rarr; PDDLStream Feedback Loop
+                </div>
+                <div class="pipe-desc">Feeds the modified state back into PDDLStream to synthesize new waypoints in flight, closing the loop directly to Robot Execution without restarting the task!</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Research Contribution Callout Banner -->
+          <div class="contribution-banner">
+            <div style="font-size: 2.5rem; line-height: 1;">⚡</div>
+            <div class="contribution-content">
+              <h3>The Core Research Contribution: The Closed Feedback Loop</h3>
+              <p>
+                Standard TAMP frameworks blindly execute pre-computed trajectories, failing when the world changes. Our core research contribution is establishing this closed feedback loop:
+              </p>
+              <div class="contribution-loop-flow">
+                <span class="loop-pill">Environment Change</span>
+                <span class="loop-arrow">&rarr;</span>
+                <span class="loop-pill">Observe</span>
+                <span class="loop-arrow">&rarr;</span>
+                <span class="loop-pill">Quantify</span>
+                <span class="loop-arrow">&rarr;</span>
+                <span class="loop-pill">Decide</span>
+                <span class="loop-arrow">&rarr;</span>
+                <span class="loop-pill">Replan</span>
+                <span class="loop-arrow">&rarr;</span>
+                <span class="loop-pill" style="background:#22c55e; border-color:#16a34a;">Recover</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: The 7 Core Quantitative Research Metrics -->
+    <section id="metrics-framework" class="section alt-bg">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Formal Evaluation</span>
+          <h2 class="section-title">The 7 Core Quantitative Metrics</h2>
+          <p class="section-desc">
+            Rigorous mathematical definitions, simulator grounding, and operational impact for every metric in our perception-decision-planning loop.
+          </p>
+        </div>
+
+        <div class="metrics-grid-layout">
+          <!-- Metric 1: Obstacle Distance -->
+          <div class="metric-deep-card">
+            <div class="metric-deep-header">
+              <span class="metric-num-badge">Metric 1</span>
+              <span class="metric-role-tag">Current Proximity</span>
+            </div>
+            <h3 class="ss-title">Obstacle Distance (d_obs)</h3>
+            <p class="ss-summary">
+              The minimum instantaneous Euclidean distance between the robot links and relevant obstacle meshes in the environment.
+            </p>
+            <div class="metric-formula-box">
+              d<sub>obs</sub> = min<sub>o &isin; O</sub> d(robot, o)
+              <div class="formula-expl">Where <code>robot</code> is the set of PR2 body links, <code>O</code> is the set of relevant obstacles, and <code>d()</code> is the geometric contact distance.</div>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5;">
+              <strong>Technology Behind It:</strong> Evaluated via PyBullet's <code>getClosestPoints()</code> collision geometry query and minimum <code>contactDistance</code>. Grounded in exact rigid body physics, not guessed by a VLM.
+            </p>
+            <div class="metric-discovery-note">
+              <strong>Crucial Project Discovery &amp; Bug Fix:</strong> In earlier tests, raw PyBullet queries measured the floor or robot wheels, outputting <code>d_obs = 0.00023 m</code> and causing false <code>HIGH RISK &rarr; REPLAN</code> loops. We implemented <strong>semantic object filtering</strong> to evaluate only task-relevant obstacles!
+            </div>
+          </div>
+
+          <!-- Metric 2: Path Clearance -->
+          <div class="metric-deep-card">
+            <div class="metric-deep-header">
+              <span class="metric-num-badge">Metric 2</span>
+              <span class="metric-role-tag">Predictive Trajectory Safety</span>
+            </div>
+            <h3 class="ss-title">Path Clearance (C_path)</h3>
+            <p class="ss-summary">
+              The minimum free clearance distance between any future configuration along the planned trajectory and the obstacle geometry.
+            </p>
+            <div class="metric-formula-box">
+              C<sub>path</sub> = min<sub>q &isin; trajectory</sub> d(q, O)
+              <div class="formula-expl">Where <code>q</code> represents robot joint and base configurations sampled along the future planned trajectory.</div>
+            </div>
+            <div class="metric-visual-diff">
+              Robot (Current) &rarr; 0.80 m from Obstacle [Safe now]<br>
+              Planned Trajectory &rarr; passes 0.12 m from Obstacle [Dangerous!]<br>
+              &rArr; Obstacle Distance = 0.80 m | Path Clearance = 0.12 m
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5;">
+              <strong>Predictive Value:</strong> Unlike obstacle distance which only inspects the present tick, path clearance detects if <em>"the robot is currently safe, but its upcoming trajectory is becoming unsafe."</em> Enables preemptive replanning.
+            </p>
+          </div>
+
+          <!-- Metric 3: Collision Risk -->
+          <div class="metric-deep-card">
+            <div class="metric-deep-header">
+              <span class="metric-num-badge">Metric 3</span>
+              <span class="metric-role-tag">Decision Interpretation</span>
+            </div>
+            <h3 class="ss-title">Collision Risk</h3>
+            <p class="ss-summary">
+              The high-level decision-theoretic risk classification synthesized from geometric clearance, path lookahead, and object displacement.
+            </p>
+            <table class="risk-table">
+              <thead>
+                <tr><th>Clearance Condition</th><th>Risk Level</th><th>Decision Output</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Clearance &gt; 0.50 m</td><td><span class="risk-pill low">LOW</span></td><td><code>CONTINUE</code></td></tr>
+                <tr><td>0.30 m &ndash; 0.50 m</td><td><span class="risk-pill medium">MEDIUM</span></td><td>Velocity Dampening</td></tr>
+                <tr><td>&lt; 0.30 m</td><td><span class="risk-pill high">HIGH</span></td><td><code>REPLAN</code></td></tr>
+                <tr><td>Contact Detected (&le; 0.00 m)</td><td><span class="risk-pill critical">CRITICAL</span></td><td><code>EMERGENCY RECOVERY</code></td></tr>
+              </tbody>
+            </table>
+            <p style="font-size: 0.83rem; color: var(--text-muted); margin-top: 0.75rem; line-height: 1.45;">
+              These threshold boundaries are research-tuned safety parameters configured for mobile manipulation in cluttered domestic environments.
+            </p>
+          </div>
+
+          <!-- Metric 4: Time of Disturbance -->
+          <div class="metric-deep-card">
+            <div class="metric-deep-header">
+              <span class="metric-num-badge">Metric 4</span>
+              <span class="metric-role-tag">Ground-Truth Timestamp</span>
+            </div>
+            <h3 class="ss-title">Time of Disturbance (T_disturbance)</h3>
+            <p class="ss-summary">
+              Precise ground-truth recording of the exact instant the external environment changed.
+            </p>
+            <div class="metric-formula-box">
+              T<sub>disturbance</sub> = t<sub>event_origin</sub>
+              <div class="formula-expl">Recorded in R1 experiment: <code>t = 0</code> (Robot starts) &rarr; <code>t = 0.40s</code> (Cabbage moved by disturbance).</div>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5;">
+              <strong>Technology:</strong> High-resolution Python wall-clock time synchronized with PyBullet simulation tick indices and exogenous disturbance process flags (<code>self.disturbance_time</code>).
+            </p>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; margin-top: 0.5rem;">
+              <strong>Why Needed:</strong> Without an explicit disturbance timestamp, it is mathematically impossible to validate perception latency or recovery timing.
+            </p>
+          </div>
+
+          <!-- Metric 5: Detection Latency -->
+          <div class="metric-deep-card">
+            <div class="metric-deep-header">
+              <span class="metric-num-badge">Metric 5</span>
+              <span class="metric-role-tag">Perception Responsiveness</span>
+            </div>
+            <h3 class="ss-title">Detection Latency (T_detect)</h3>
+            <p class="ss-summary">
+              The duration elapsed from the physical disturbance until the dynamic Scene Graph registers the event.
+            </p>
+            <div class="metric-formula-box">
+              T<sub>detect</sub> = T<sub>event</sub> &minus; T<sub>disturbance</sub>
+              <div class="formula-expl">Empirical run: Disturbance at <code>t = 0.40s</code> &rarr; Scene Graph detects at <code>t = 0.73s</code> &rArr; <strong>T<sub>detect</sub> = 0.33s</strong></div>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5;">
+              <strong>Perception Pipeline:</strong> Physical Disturbance &rarr; PyBullet Rigid Body State &rarr; <code>GraphUpdater</code> &rarr; Pose Comparison &rarr; <code>SceneEvent(OBJECT_MOVED)</code> &rarr; Decision State.
+            </p>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; margin-top: 0.5rem;">
+              <strong>Benchmark:</strong> Contrasts our dynamic perception system (330 ms latency) against baseline static planners that have infinite latency (blind to changes).
+            </p>
+          </div>
+
+          <!-- Metric 6: Replanning Latency -->
+          <div class="metric-deep-card">
+            <div class="metric-deep-header">
+              <span class="metric-num-badge">Metric 6</span>
+              <span class="metric-role-tag">Planning Responsiveness</span>
+            </div>
+            <h3 class="ss-title">Replanning Latency (T_replan)</h3>
+            <p class="ss-summary">
+              Computational duration required for PDDLStream to synthesize a complete, verified new recovery plan.
+            </p>
+            <div class="metric-formula-box">
+              T<sub>replan</sub> = T<sub>newplan</sub> &minus; T<sub>replan_start</sub>
+              <div class="formula-expl">Timeline: Disturbance (0.00s) &rarr; Detection (0.25s) &rarr; Decision (0.30s) &rarr; Plan synthesis (3.80s) &rArr; <strong>T<sub>replan</sub> &approx; 3.50s</strong></div>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5;">
+              <strong>Computation Breakdown:</strong> FastDownward symbolic task search + IK kinematic grasp solving + PyBullet RRT collision checking. Evaluates TAMP algorithmic efficiency.
+            </p>
+          </div>
+
+          <!-- Metric 7: Successful Recovery (Full Width / Highlight) -->
+          <div class="metric-deep-card" style="grid-column: span 2; border: 2px solid rgba(22, 163, 74, 0.4); background: #f0fdf4;">
+            <div class="metric-deep-header">
+              <span class="metric-num-badge" style="background: #22c55e; color: #ffffff;">Metric 7 • The Gold Standard</span>
+              <span class="metric-role-tag" style="color: #166534; font-weight: 800;">End-to-End Task Success</span>
+            </div>
+            <h3 class="ss-title" style="color: #166534;">Successful Recovery (RECOVERY &isin; {0, 1})</h3>
+            <p class="ss-summary" style="color: #166534;">
+              Did the robot actually achieve the original goal condition after the disturbance occurred?
+            </p>
+            <div class="metric-formula-box" style="background: #ffffff; border-color: rgba(22, 163, 74, 0.3);">
+              Goal: On(cabbage, indigo_tmp) &amp; Pick(bottle) &rArr; Final Verification = TRUE &rArr; RECOVERY = 1
+              <div class="formula-expl">Disturbance &rarr; Detection &rarr; Decision &rarr; Target Selection / Replanning &rarr; Execution &rarr; Goal Verified.</div>
+            </div>
+            <div style="background: #ffffff; border-radius: 8px; padding: 1rem; border: 1px solid rgba(22, 163, 74, 0.3); margin-top: 0.5rem; font-size: 0.9rem; color: #166534; line-height: 1.55;">
+              <strong>The Most Important Research Distinction:</strong> Generating a plan (<code>new_plan is not None</code>) does NOT mean recovery succeeded. A synthesized plan can still collide or fail during motor execution. <strong>Successful Recovery is ONLY true when the final physical goal state is achieved in the physics simulator.</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Metrics Synthesis, Stack Hierarchy & Methodological Rigor -->
+    <section id="metrics-synthesis" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Integration &amp; Synthesis</span>
+          <h2 class="section-title">Decision Engine Integration &amp; Evaluation Synthesis</h2>
+          <p class="section-desc">
+            How all seven metrics interact within the Decision Engine, the complete software stack, and our 5-stage research methodology.
+          </p>
+        </div>
+
+        <!-- 6A: How All Metrics Connect Flowchart -->
+        <div class="conn-flow-wrapper">
+          <h3 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 0.5rem; color: var(--text-main);">
+            How All Metrics Connect in the Closed-Loop Decision Engine
+          </h3>
+          <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+            From environmental disturbance to final goal-state verification: tracing the signal flow through our 7 quantitative metrics.
+          </p>
+
+          <!-- SVG Flow Diagram -->
+          <svg class="conn-flow-svg" viewBox="0 0 960 480" width="100%" height="auto" style="max-width: 920px;">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0057ff"/>
+              </marker>
+              <marker id="arrow-green" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+              </marker>
+              <marker id="arrow-red" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+              </marker>
+            </defs>
+
+            <!-- 1. Environment & Disturbance -->
+            <rect x="360" y="10" width="240" height="46" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+            <text x="480" y="38" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="14" fill="#0f172a">ENVIRONMENT (Kitchen World)</text>
+
+            <line x1="480" y1="56" x2="480" y2="88" stroke="#0057ff" stroke-width="2" marker-end="url(#arrow)"/>
+            <text x="495" y="76" font-family="'JetBrains Mono', monospace" font-size="11" fill="#dc2626" font-weight="700">Moving Human / Disturbance</text>
+
+            <!-- 2. Scene / Physics PyBullet -->
+            <rect x="360" y="90" width="240" height="46" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+            <text x="480" y="118" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="14" fill="#1e40af">PyBullet Physics State Delta</text>
+
+            <line x1="480" y1="136" x2="480" y2="168" stroke="#0057ff" stroke-width="2" marker-end="url(#arrow)"/>
+            <text x="495" y="156" font-family="'JetBrains Mono', monospace" font-size="11" fill="#0057ff" font-weight="700">T_detect = 0.33s &rarr; OBJECT_MOVED</text>
+
+            <!-- 3. Decision State -->
+            <rect x="310" y="170" width="340" height="50" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+            <text x="480" y="194" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="13" fill="#92400e">DECISION STATE</text>
+            <text x="480" y="210" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11" fill="#78350f">[ Obstacle Distance | Path Clearance | Target Selection ]</text>
+
+            <line x1="480" y1="220" x2="480" y2="252" stroke="#0057ff" stroke-width="2" marker-end="url(#arrow)"/>
+
+            <!-- 4. Collision Risk & Decision Engine -->
+            <rect x="340" y="254" width="280" height="46" rx="8" fill="#ffffff" stroke="#0057ff" stroke-width="2"/>
+            <text x="480" y="282" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="14" fill="#0057ff">Decision Engine: Target &amp; Risk</text>
+
+            <!-- Branches: CONTINUE vs REPLAN -->
+            <line x1="340" y1="277" x2="200" y2="277" stroke="#16a34a" stroke-width="2"/>
+            <line x1="200" y1="277" x2="200" y2="330" stroke="#16a34a" stroke-width="2" marker-end="url(#arrow-green)"/>
+            <rect x="130" y="332" width="140" height="38" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="2"/>
+            <text x="200" y="356" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="13" fill="#166534">CONTINUE PATH</text>
+
+            <line x1="620" y1="277" x2="740" y2="277" stroke="#0057ff" stroke-width="2"/>
+            <line x1="740" y1="277" x2="740" y2="310" stroke="#0057ff" stroke-width="2" marker-end="url(#arrow)"/>
+            
+            <!-- REPLAN & PDDLStream -->
+            <rect x="630" y="312" width="220" height="44" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+            <text x="740" y="339" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="13" fill="#1d4ed8">REPLAN / SWITCH TARGET</text>
+            <text x="740" y="366" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10" fill="#64748b">T_replan &approx; 3.50s</text>
+
+            <line x1="740" y1="356" x2="740" y2="388" stroke="#0057ff" stroke-width="2" marker-end="url(#arrow)"/>
+
+            <!-- Execution & Goal -->
+            <rect x="630" y="390" width="220" height="38" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+            <text x="740" y="414" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="13" fill="#0f172a">Trajectory Execution</text>
+
+            <!-- Verification -->
+            <line x1="630" y1="409" x2="520" y2="409" stroke="#0057ff" stroke-width="2" marker-end="url(#arrow)"/>
+            <rect x="350" y="390" width="160" height="38" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+            <text x="430" y="414" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="13" fill="#0f172a">Goal Achieved?</text>
+
+            <!-- Outcomes -->
+            <line x1="390" y1="428" x2="390" y2="455" stroke="#16a34a" stroke-width="2" marker-end="url(#arrow-green)"/>
+            <rect x="320" y="457" width="130" height="26" rx="4" fill="#dcfce7" stroke="#22c55e" stroke-width="1.5"/>
+            <text x="385" y="474" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-weight="800" font-size="11" fill="#15803d">YES: RECOVERY=1</text>
+
+            <line x1="470" y1="428" x2="470" y2="455" stroke="#dc2626" stroke-width="2" marker-end="url(#arrow-red)"/>
+            <rect x="460" y="457" width="130" height="26" rx="4" fill="#fee2e2" stroke="#ef4444" stroke-width="1.5"/>
+            <text x="525" y="474" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-weight="800" font-size="11" fill="#b91c1c">NO: RECOVERY=0</text>
+          </svg>
+        </div>
+
+        <!-- 6B: Systematic Evaluation Matrix Table -->
+        <div class="eval-table-wrapper">
+          <table class="eval-matrix-table">
+            <thead>
+              <tr>
+                <th>Metric</th>
+                <th>Data Source</th>
+                <th>Measures</th>
+                <th>Affects System Operation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="table-metric-name">Obstacle Distance (d_obs)</span></td>
+                <td>PyBullet geometry (<code>getClosestPoints</code>)</td>
+                <td>Current instantaneous proximity</td>
+                <td>Collision risk assessment &amp; safe clearance margin</td>
+              </tr>
+              <tr>
+                <td><span class="table-metric-name">Path Clearance (C_path)</span></td>
+                <td>Planned trajectory + PyBullet geometry</td>
+                <td>Future trajectory safety lookahead</td>
+                <td>Preemptive replanning &amp; candidate target selection</td>
+              </tr>
+              <tr>
+                <td><span class="table-metric-name">Collision Risk</span></td>
+                <td>Decision Engine policy evaluation</td>
+                <td>Multi-factor safety classification</td>
+                <td>Action triggers: <code>CONTINUE</code> / <code>REPLAN</code> / <code>SWITCH TARGET</code></td>
+              </tr>
+              <tr>
+                <td><span class="table-metric-name">Disturbance Time</span></td>
+                <td>Simulation process &amp; wall clock</td>
+                <td>When the environment actually changed</td>
+                <td>Ground-truth baseline for all timing calculations</td>
+              </tr>
+              <tr>
+                <td><span class="table-metric-name">Detection Latency</span></td>
+                <td>Event timestamp &minus; Disturbance timestamp</td>
+                <td>Perception responsiveness</td>
+                <td>Quantifies dynamic response vs blind open-loop execution</td>
+              </tr>
+              <tr>
+                <td><span class="table-metric-name">Replanning Latency</span></td>
+                <td>Planner execution stopwatch</td>
+                <td>TAMP algorithmic responsiveness</td>
+                <td>Evaluates FastDownward, IK solver, and RRT speed</td>
+              </tr>
+              <tr>
+                <td><span class="table-metric-name" style="color: #16a34a;">Successful Recovery</span></td>
+                <td>Simulator final goal-state verification</td>
+                <td>Whether task actually completed</td>
+                <td>Primary evaluation of end-to-end system effectiveness</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 6C: Complete Technology Stack Hierarchy -->
+        <div class="tech-stack-container">
+          <h3 style="font-size: 1.25rem; font-weight: 800; color: var(--text-main);">
+            Complete Technology Stack Hierarchy
+          </h3>
+          <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1.25rem;">
+            Python 3.8 infrastructure seamlessly encapsulating physical simulation, semantic perception, and symbolic motion planning.
+          </p>
+
+          <div class="tech-stack-tree">
+            <!-- Group 1 -->
+            <div class="stack-group">
+              <div class="stack-group-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>
+                Physics &amp; World Model
+              </div>
+              <ul class="stack-list">
+                <li><strong>Python 3.8:</strong> Unified runtime environment</li>
+                <li><strong>PyBullet:</strong> Rigid-body physics &amp; collision geometry</li>
+                <li><strong>Contact Queries:</strong> <code>getClosestPoints()</code> distance</li>
+                <li><strong>Scene Graph:</strong> Semantic topological state</li>
+                <li><strong>GraphUpdater:</strong> Continuous pose-delta tracking</li>
+              </ul>
+            </div>
+
+            <!-- Group 2 -->
+            <div class="stack-group">
+              <div class="stack-group-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon></svg>
+                Decision &amp; Event Layer
+              </div>
+              <ul class="stack-list">
+                <li><strong>EventManager:</strong> <code>OBJECT_MOVED</code> dispatching</li>
+                <li><strong>Debouncer:</strong> Filters transient physics jitter</li>
+                <li><strong>DecisionState:</strong> Clearance &amp; displacement state</li>
+                <li><strong>DecisionEngine:</strong> <code>CONTINUE</code> / <code>REPLAN</code> policy</li>
+                <li><strong>Target Selector:</strong> Multi-goal candidate evaluator</li>
+              </ul>
+            </div>
+
+            <!-- Group 3 -->
+            <div class="stack-group">
+              <div class="stack-group-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"></rect><circle cx="12" cy="5" r="2"></circle></svg>
+                Planning &amp; Robot Layer
+              </div>
+              <ul class="stack-list">
+                <li><strong>PDDLStream:</strong> Task planning &amp; stream sampling</li>
+                <li><strong>FastDownward:</strong> Symbolic A* plan synthesis</li>
+                <li><strong>IK Solver:</strong> Kinematic reachability verification</li>
+                <li><strong>PyBullet Motion Planner:</strong> Collision-free RRT</li>
+                <li><strong>PR2 / TIAGo:</strong> Joint trajectory execution</li>
+                <li><strong>VLM Layer:</strong> High-level language decomposition</li>
+              </ul>
+            </div>
+          </div>
+          <div style="background:#eff6ff; border:1px solid rgba(0,87,255,0.2); border-radius:8px; padding:0.85rem 1.25rem; margin-top:1.25rem; font-size:0.85rem; color:#1e40af;">
+            <strong>Important Architectural Note:</strong> We are <em>not</em> replacing the VLM-TAMP pipeline. Rather, we are enclosing it within an active, closed-loop decision and recovery wrapper that safeguards execution against unforeseen real-world disturbances and moving dynamic obstacles.
+          </div>
+        </div>
+
+        <!-- 6D: The 5-Stage Core Research Distinction -->
+        <div style="margin-top: 2rem;">
+          <h3 style="font-size: 1.25rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.5rem;">
+            The 5-Stage Research Distinction: Detect &rarr; Assess &rarr; Decide &rarr; Replan &rarr; Recover
+          </h3>
+          <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1rem;">
+            A structured decomposition separating perception, assessment, decision-making, planning, and execution verification.
+          </p>
+
+          <div class="five-stages-row">
+            <div class="story-stage-step">
+              <div class="story-step-num">Stage 1</div>
+              <div class="story-step-name">Detect</div>
+              <div class="story-step-desc">"Something changed." Measured by <strong>Detection Latency</strong>.</div>
+            </div>
+            <div class="story-stage-step">
+              <div class="story-step-num">Stage 2</div>
+              <div class="story-step-name">Assess</div>
+              <div class="story-step-desc">"Quantify clearance." Measured by <strong>d_obs &amp; C_path</strong>.</div>
+            </div>
+            <div class="story-stage-step">
+              <div class="story-step-num">Stage 3</div>
+              <div class="story-step-name">Decide</div>
+              <div class="story-step-desc">"Which target / replan?" Evaluated by <strong>Decision Engine</strong>.</div>
+            </div>
+            <div class="story-stage-step">
+              <div class="story-step-num">Stage 4</div>
+              <div class="story-step-name">Replan</div>
+              <div class="story-step-desc">"What should I do now?" Measured by <strong>Replan Latency</strong>.</div>
+            </div>
+            <div class="story-stage-step" style="border-color: rgba(22,163,74,0.5); background:#f0fdf4;">
+              <div class="story-step-num" style="color: #16a34a;">Stage 5</div>
+              <div class="story-step-name" style="color: #166534;">Recover</div>
+              <div class="story-step-desc" style="color: #166534;">"Did I achieve the task?" Verified by <strong>Successful Recovery</strong>.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6E: Methodological Rigor: What We Should NOT Do -->
+        <div class="contrast-grid">
+          <!-- Flawed Approach -->
+          <div class="contrast-card flawed">
+            <div class="contrast-header">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+              What We Should NOT Do (Naive Thresholding)
+            </div>
+            <p style="font-size: 0.88rem; color: #7f1d1d; line-height: 1.5; margin-bottom: 0.75rem;">
+              Writing an isolated rule such as:
+            </p>
+            <pre style="background: #ffffff; border: 1px solid #fca5a5; padding: 0.75rem; border-radius: 6px; font-size: 0.82rem; color: #991b1b; margin-bottom: 0.75rem;">if obstacle_distance &lt; 0.5:
+    REPLAN()</pre>
+            <p style="font-size: 0.84rem; color: #991b1b; line-height: 1.5;">
+              This is brittle and unscientific. A single raw threshold replans on microscopic simulator noise, ignores upcoming path trajectory, and lacks semantic relevance.
+            </p>
+          </div>
+
+          <!-- Rigorous Research Contribution -->
+          <div class="contrast-card rigorous">
+            <div class="contrast-header">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              Our Research Contribution (Multi-Factor Decision State)
+            </div>
+            <p style="font-size: 0.88rem; color: #166534; line-height: 1.5; margin-bottom: 0.75rem;">
+              Our Decision State synthesizes a multi-variable geometric and topological tuple:
+            </p>
+            <pre style="background: #ffffff; border: 1px solid #86efac; padding: 0.75rem; border-radius: 6px; font-size: 0.8rem; color: #166534; margin-bottom: 0.75rem;">OBJECT_MOVED + DISPLACEMENT + CURRENT_CLEARANCE
++ PATH_CLEARANCE + TARGET_CANDIDATE_AVAILABILITY 
+&rarr; DECISION ENGINE &rarr; CONTINUE / REPLAN / SWITCH TARGET</pre>
+            <p style="font-size: 0.84rem; color: #166534; line-height: 1.5;">
+              Experimentally proven to avoid spurious replanning storms from tiny physics jitter while reliably intercepting genuine task-invalidating perturbations.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: Video Demonstration Gallery (All Past + Current Demos: 9 Videos) -->
     <section id="demos" class="section alt-bg">
       <div class="container">
         <div class="section-header">
-          <span class="section-tag">Tested Demos</span>
-          <h2 class="section-title">Video Demonstrations &amp; Recorded Tests</h2>
+          <span class="section-tag">Recorded Demonstrations</span>
+          <h2 class="section-title">Video Demonstrations Catalog (All 9 Demos)</h2>
           <p class="section-desc">
-            Direct recordings from our simulated Kitchen World and dynamic stress-test environments showcasing perception, manipulation, scene graphs, and replanning.
+            Direct recordings from our PyBullet Kitchen World and dynamic stress-test environments covering baseline manipulation, scene graphs, target selection, and closed-loop recovery runs.
           </p>
         </div>
 
         <!-- Filter Controls -->
         <div class="gallery-controls">
-          <button class="filter-btn active" onclick="filterVideos('all')">All Demos (7)</button>
-          <button class="filter-btn" onclick="filterVideos('latest')">⭐ Last Week Update (1)</button>
-          <button class="filter-btn" onclick="filterVideos('baseline')">Baseline Tasks (3)</button>
-          <button class="filter-btn" onclick="filterVideos('worldmodel')">Scene Graph &amp; AI (2)</button>
-          <button class="filter-btn" onclick="filterVideos('recovery')">Dynamic Recovery (2)</button>
+          <button class="filter-btn active" onclick="filterVideos('all', this)">All Demos (9)</button>
+          <button class="filter-btn" onclick="filterVideos('current', this)">⭐ Current Updates (2)</button>
+          <button class="filter-btn" onclick="filterVideos('pastsprint', this)">Past Sprint (1)</button>
+          <button class="filter-btn" onclick="filterVideos('baseline', this)">Baseline Tasks (3)</button>
+          <button class="filter-btn" onclick="filterVideos('worldmodel', this)">Scene Graph &amp; AI (2)</button>
+          <button class="filter-btn" onclick="filterVideos('recovery', this)">Dynamic Recovery (3)</button>
         </div>
 
         <!-- Video Grid -->
         <div class="video-grid" id="videoGrid">
 
-          <!-- Featured Video: Dynamic Replanning in New Kitchen World -->
-          <div class="video-card" data-category="latest recovery" style="border-color: rgba(0, 87, 255, 0.4); box-shadow: 0 4px 18px rgba(0, 87, 255, 0.08);">
-            <div class="video-player-container" onclick="openMediaModal('replanning.webm', 'video', 'Last Week Update: Full Dynamic Replanning Testing in New Kitchen World with live disturbance injection and trajectory re-synthesis.')">
-              <video preload="metadata" muted playsinline loop onmouseover="this.play()" onmouseout="this.pause()">
-                <source src="replanning.webm" type="video/webm">
+          <!-- 1. Latest Upload: new 2 -->
+          <div class="video-card" data-category="current recovery" style="border: 2px solid rgba(0, 87, 255, 0.45); box-shadow: 0 6px 20px rgba(0, 87, 255, 0.12);">
+            <div class="video-player-container">
+              <video controls muted playsinline loop poster="new_2_poster.jpg" style="width: 100%; height: 100%; object-fit: cover;">
+                <source src="new_2.mp4" type="video/mp4">
+                <source src="new_2.webm" type="video/webm">
+                <source src="new 2.webm" type="video/webm">
               </video>
-              <div class="video-badge" style="color: #0057ff; border-color: rgba(0,87,255,0.3); background: #eff6ff;">
-                ⭐ Last Week Update • New Kitchen World
-              </div>
-              <div class="video-overlay-play">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              <div class="video-badge" style="color: #0057ff; border-color: rgba(0,87,255,0.4); background: #eff6ff;">
+                ⭐ Latest Upload • Run 2
               </div>
             </div>
             <div class="video-info">
-              <h4 class="video-title">Dynamic Replanning in New Kitchen World</h4>
+              <h4 class="video-title">Run 2: Dynamic Target Selection &amp; Bottle Pickup</h4>
               <p class="video-desc">
-                Testing our closed-loop recovery pipeline inside the newly built Kitchen World. When an unexpected disturbance alters object coordinates mid-task, the system immediately suspends the old path, resynthesizes recovery steps via FastDownward, and reaches the goal.
+                Latest active test run: PR2 evaluates candidate targets near the counter, monitors moving human and cube obstacles, dynamically selects the safest approach, navigates with real-time clearance re-evaluation, and picks up the bottle.
               </p>
               <div class="video-tags">
-                <span class="tag-badge" style="background: #eff6ff; color: #0057ff; border-color: rgba(0,87,255,0.2);">New Kitchen World</span>
-                <span class="tag-badge">Dynamic Replanning</span>
-                <span class="tag-badge">Closed-Loop Recovery</span>
+                <span class="tag-badge" style="background: #eff6ff; color: #0057ff; font-weight: 700;">Latest Upload</span>
+                <span class="tag-badge">Target 1 &amp; 2</span>
+                <span class="tag-badge">Moving Human &amp; Cube</span>
+                <span class="tag-badge">Bottle Pickup</span>
               </div>
+              <button class="latest-action-btn" style="margin-top: 0.85rem; width: 100%; justify-content: center;" onclick="openMediaModal('new_2.mp4', 'video', 'Run 2: Dynamic Target Selection and Obstacle Avoidance for Bottle Pickup with Moving Human and Dynamic Cube.')">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                Enlarge Cinema View
+              </button>
             </div>
           </div>
-          
-          <!-- Video 1: Cabbage Retrieval -->
-          <div class="video-card" data-category="baseline">
-            <div class="video-player-container" onclick="openMediaModal('cabbage.webm', 'video', 'Cabbage Pick-and-Place: Verification of refrigerator retrieval, path planning, and stable placement on the kitchen counter.')">
-              <video preload="metadata" muted playsinline loop onmouseover="this.play()" onmouseout="this.pause()">
-                <source src="cabbage.webm" type="video/webm">
+
+          <!-- 2. Current Update Video: new 1 -->
+          <div class="video-card" data-category="current recovery" style="border: 2px solid rgba(0, 87, 255, 0.35);">
+            <div class="video-player-container">
+              <video controls muted playsinline loop poster="new_1_poster.jpg" style="width: 100%; height: 100%; object-fit: cover;">
+                <source src="new_1.mp4" type="video/mp4">
+                <source src="new 1 .mp4" type="video/mp4">
               </video>
-              <div class="video-badge">Video 1 • Baseline</div>
-              <div class="video-overlay-play">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              <div class="video-badge" style="color: #0057ff; border-color: rgba(0,87,255,0.4); background: #eff6ff;">
+                ⭐ Current Update • Run 1
               </div>
             </div>
             <div class="video-info">
-              <h4 class="video-title">Cabbage Retrieval & Place</h4>
+              <h4 class="video-title">Run 1: PR2 Cabbage Disturbance Recovery</h4>
               <p class="video-desc">
-                The robot accesses the refrigerator compartment, detects the organic cabbage geometry, computes grasping pose, and navigates safely to place it on the kitchen counter.
+                In-flight perturbation of cabbage at t=0.40s. Dynamic Scene Graph detects movement in 0.33s, Decision Engine assesses path clearance, and PDDLStream replans recovery to the counter with 100% success.
+              </p>
+              <div class="video-tags">
+                <span class="tag-badge" style="background: #eff6ff; color: #0057ff; font-weight: 700;">Current Sprint</span>
+                <span class="tag-badge">PR2 Manipulator</span>
+                <span class="tag-badge">0.33s Detection</span>
+                <span class="tag-badge">100% Recovery</span>
+              </div>
+              <button class="latest-action-btn" style="margin-top: 0.85rem; width: 100%; justify-content: center;" onclick="openMediaModal('new_1.mp4', 'video', 'Run 1: Autonomous Disturbance Recovery & Decision Metrics on PR2 in Kitchen World.')">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                Enlarge Cinema View
+              </button>
+            </div>
+          </div>
+
+          <!-- 3. Past Sprint Video: replanning.webm -->
+          <div class="video-card" data-category="pastsprint recovery">
+            <div class="video-player-container">
+              <video controls muted playsinline loop poster="replanning_poster.jpg" style="width: 100%; height: 100%; object-fit: cover;">
+                <source src="replanning.webm" type="video/webm">
+              </video>
+              <div class="video-badge">
+                Past Sprint • Kitchen World Replan
+              </div>
+            </div>
+            <div class="video-info">
+              <h4 class="video-title">Past Sprint: Kitchen World Dynamic Replanning</h4>
+              <p class="video-desc">
+                Validating our closed-loop recovery pipeline inside the upgraded 3D Kitchen World. Unexpected coordinate shift triggers <code>OBJECT_MOVED</code>, suspends old path, resynthesizes recovery subgoals via FastDownward, and recovers cleanly.
+              </p>
+              <div class="video-tags">
+                <span class="tag-badge">Upgraded Kitchen</span>
+                <span class="tag-badge">Dynamic Replanning</span>
+                <span class="tag-badge">FastDownward</span>
+              </div>
+              <button class="latest-action-btn" style="margin-top: 0.85rem; width: 100%; justify-content: center;" onclick="openMediaModal('replanning.webm', 'video', 'Past Sprint: Dynamic Replanning in Upgraded Kitchen World.')">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                Enlarge Cinema View
+              </button>
+            </div>
+          </div>
+
+          <!-- 4. Video 1: Cabbage Retrieval -->
+          <div class="video-card" data-category="baseline">
+            <div class="video-player-container">
+              <video controls muted playsinline loop poster="cabbage_poster.jpg" style="width: 100%; height: 100%; object-fit: cover;">
+                <source src="cabbage.webm" type="video/webm">
+              </video>
+              <div class="video-badge">Baseline • Video 1</div>
+            </div>
+            <div class="video-info">
+              <h4 class="video-title">Cabbage Retrieval &amp; Place</h4>
+              <p class="video-desc">
+                The robot accesses the refrigerator compartment, detects organic cabbage mesh geometry, computes grasping pose, and navigates safely to place it on the kitchen counter.
               </p>
               <div class="video-tags">
                 <span class="tag-badge">TIAGo Bot</span>
                 <span class="tag-badge">Refrigerator Access</span>
                 <span class="tag-badge">Grasp Execution</span>
               </div>
+              <button class="latest-action-btn" style="margin-top: 0.85rem; width: 100%; justify-content: center;" onclick="openMediaModal('cabbage.webm', 'video', 'Cabbage Pick-and-Place: Verification of refrigerator retrieval and placement.')">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                Enlarge Cinema View
+              </button>
             </div>
           </div>
 
-          <!-- Video 2: Cabbage with Scene Graph -->
+          <!-- 5. Video 2: Cabbage with Scene Graph -->
           <div class="video-card" data-category="worldmodel">
-            <div class="video-player-container" onclick="openMediaModal('cabbage_with_screen_graph.webm', 'video', 'Cabbage Manipulation with Live Scene Graph: Visualizing semantic node states, topological graph updates, and object coordinates in real time.')">
-              <video preload="metadata" muted playsinline loop onmouseover="this.play()" onmouseout="this.pause()">
+            <div class="video-player-container">
+              <video controls muted playsinline loop poster="cabbage_sg_poster.jpg" style="width: 100%; height: 100%; object-fit: cover;">
                 <source src="cabbage_with_screen_graph.webm" type="video/webm">
               </video>
-              <div class="video-badge">Video 2 • World Model</div>
-              <div class="video-overlay-play">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-              </div>
+              <div class="video-badge">World Model • Video 2</div>
             </div>
             <div class="video-info">
               <h4 class="video-title">Cabbage with Live Scene Graph</h4>
@@ -401,43 +1329,45 @@
                 <span class="tag-badge">Live Overlay</span>
                 <span class="tag-badge">Topology Sync</span>
               </div>
+              <button class="latest-action-btn" style="margin-top: 0.85rem; width: 100%; justify-content: center;" onclick="openMediaModal('cabbage_with_screen_graph.webm', 'video', 'Cabbage Manipulation with Live Scene Graph.')">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                Enlarge Cinema View
+              </button>
             </div>
           </div>
 
-          <!-- Video 3: Chatbot Integration -->
+          <!-- 6. Video 3: Chatbot Integration -->
           <div class="video-card" data-category="worldmodel">
-            <div class="video-player-container" onclick="openMediaModal('chatbot_integration.webm', 'video', 'Chatbot & Natural Language Goal Decomposition: Natural language prompt input parsed into structured semantic subgoals for the TAMP engine.')">
-              <video preload="metadata" muted playsinline loop onmouseover="this.play()" onmouseout="this.pause()">
+            <div class="video-player-container">
+              <video controls muted playsinline loop poster="chatbot_poster.jpg" style="width: 100%; height: 100%; object-fit: cover;">
                 <source src="chatbot_integration.webm" type="video/webm">
               </video>
-              <div class="video-badge">Video 3 • VLM Chatbot</div>
-              <div class="video-overlay-play">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-              </div>
+              <div class="video-badge">VLM Chatbot • Video 3</div>
             </div>
             <div class="video-info">
               <h4 class="video-title">Natural Language Chatbot</h4>
               <p class="video-desc">
-                Interactive chatbot integration accepting user intent (e.g., "Prepare ingredients for chicken soup"), decomposing high-level language into executable sequence subgoals for the motion planner.
+                Interactive chatbot integration accepting user intent (e.g., "Prepare ingredients for cabbage soup"), decomposing high-level language into executable sequence subgoals for the motion planner.
               </p>
               <div class="video-tags">
                 <span class="tag-badge">LLM / VLM</span>
                 <span class="tag-badge">Natural Language</span>
                 <span class="tag-badge">Prompting</span>
               </div>
+              <button class="latest-action-btn" style="margin-top: 0.85rem; width: 100%; justify-content: center;" onclick="openMediaModal('chatbot_integration.webm', 'video', 'Chatbot & Natural Language Goal Decomposition.')">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                Enlarge Cinema View
+              </button>
             </div>
           </div>
 
-          <!-- Video 4: Chicken Leg Manipulation -->
+          <!-- 7. Video 4: Chicken Leg Manipulation -->
           <div class="video-card" data-category="baseline">
-            <div class="video-player-container" onclick="openMediaModal('chicken_leg.webm', 'video', 'Chicken Leg Pick-and-Place: Complex mesh grasp planning and transfer from refrigerator to cooking station.')">
-              <video preload="metadata" muted playsinline loop onmouseover="this.play()" onmouseout="this.pause()">
+            <div class="video-player-container">
+              <video controls muted playsinline loop poster="chicken_poster.jpg" style="width: 100%; height: 100%; object-fit: cover;">
                 <source src="chicken_leg.webm" type="video/webm">
               </video>
-              <div class="video-badge">Video 4 • Baseline</div>
-              <div class="video-overlay-play">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-              </div>
+              <div class="video-badge">Baseline • Video 4</div>
             </div>
             <div class="video-info">
               <h4 class="video-title">Chicken Leg Pick-and-Place</h4>
@@ -449,19 +1379,20 @@
                 <span class="tag-badge">PyBullet</span>
                 <span class="tag-badge">Arm Motion</span>
               </div>
+              <button class="latest-action-btn" style="margin-top: 0.85rem; width: 100%; justify-content: center;" onclick="openMediaModal('chicken_leg.webm', 'video', 'Chicken Leg Pick-and-Place: Complex mesh grasp planning.')">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                Enlarge Cinema View
+              </button>
             </div>
           </div>
 
-          <!-- Video 5: Fork Manipulation -->
+          <!-- 8. Video 5: Fork Manipulation -->
           <div class="video-card" data-category="baseline">
-            <div class="video-player-container" onclick="openMediaModal('fork.webm', 'video', 'Fork Precision Manipulation: Fine-motor small utensil grasping and transport.')">
-              <video preload="metadata" muted playsinline loop onmouseover="this.play()" onmouseout="this.pause()">
+            <div class="video-player-container">
+              <video controls muted playsinline loop poster="fork_poster.jpg" style="width: 100%; height: 100%; object-fit: cover;">
                 <source src="fork.webm" type="video/webm">
               </video>
-              <div class="video-badge">Video 5 • Baseline</div>
-              <div class="video-overlay-play">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-              </div>
+              <div class="video-badge">Baseline • Video 5</div>
             </div>
             <div class="video-info">
               <h4 class="video-title">Fork Precision Manipulation</h4>
@@ -473,19 +1404,20 @@
                 <span class="tag-badge">Precision Grasp</span>
                 <span class="tag-badge">IK Planning</span>
               </div>
+              <button class="latest-action-btn" style="margin-top: 0.85rem; width: 100%; justify-content: center;" onclick="openMediaModal('fork.webm', 'video', 'Fork Precision Manipulation: Fine-motor small utensil grasping.')">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                Enlarge Cinema View
+              </button>
             </div>
           </div>
 
-          <!-- Video 6: Dynamic Recovery in Environment B -->
+          <!-- 9. Video 6: Dynamic Recovery in Environment B -->
           <div class="video-card" data-category="recovery">
-            <div class="video-player-container" onclick="openMediaModal('dynamic_recovery_sim.webm', 'video', 'Environment B Dynamic Recovery: In-flight perturbation injection, real-time event triggering, and automated waypoint replanning.')">
-              <video preload="metadata" muted playsinline loop onmouseover="this.play()" onmouseout="this.pause()">
+            <div class="video-player-container">
+              <video controls muted playsinline loop poster="dynamic_recovery_poster.jpg" style="width: 100%; height: 100%; object-fit: cover;">
                 <source src="dynamic_recovery_sim.webm" type="video/webm">
               </video>
-              <div class="video-badge" style="color: #15803d; border-color: rgba(22,163,74,0.3); background: #f0fdf4;">Video 6 • Recovery Loop</div>
-              <div class="video-overlay-play" style="background: rgba(22,163,74,0.9); box-shadow: 0 4px 16px rgba(22,163,74,0.4);">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-              </div>
+              <div class="video-badge" style="color: #15803d; border-color: rgba(22,163,74,0.3); background: #f0fdf4;">Recovery Loop • Video 6</div>
             </div>
             <div class="video-info">
               <h4 class="video-title">Dynamic Recovery Loop (Env B)</h4>
@@ -497,6 +1429,10 @@
                 <span class="tag-badge">Dynamic Replanning</span>
                 <span class="tag-badge">0.0000m Accuracy</span>
               </div>
+              <button class="latest-action-btn" style="margin-top: 0.85rem; width: 100%; justify-content: center;" onclick="openMediaModal('dynamic_recovery_sim.webm', 'video', 'Environment B Dynamic Recovery Loop.')">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                Enlarge Cinema View
+              </button>
             </div>
           </div>
 
@@ -504,144 +1440,12 @@
       </div>
     </section>
 
-    <!-- Section 4: Architecture & AI Runtime -->
-    <section id="architecture" class="section alt-bg">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">Internal Engineering</span>
-          <h2 class="section-title">System Architecture &amp; AI Runtime</h2>
-          <p class="section-desc">
-            How our developed <code>AIRuntime</code> connects physical simulator events, topological scene graph updates, and the high-level PDDLStream replanning pipeline.
-          </p>
-        </div>
-
-        <div class="arch-layout">
-          <!-- Flow Box -->
-          <div class="arch-visual-box">
-            <h3 style="margin-bottom: 1.5rem; font-size: 1.25rem;">Closed-Loop Replanning Flow</h3>
-            
-            <div class="arch-flow">
-              <!-- Node 1 -->
-              <div class="flow-node">
-                <div class="node-icon-box">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-                </div>
-                <div class="node-content">
-                  <h4>1. Natural Language Goal</h4>
-                  <p>Human prompt ("Retrieve the cabbage for soup") received and processed by VLM / Chatbot node into semantic goal predicates.</p>
-                </div>
-              </div>
-
-              <div class="flow-arrow-down">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
-              </div>
-
-              <!-- Node 2 -->
-              <div class="flow-node">
-                <div class="node-icon-box">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
-                </div>
-                <div class="node-content">
-                  <h4>2. Dynamic Scene Graph &amp; World Model</h4>
-                  <p><code>GraphUpdater</code> tracks physical PyBullet bodies; <code>RelationshipUpdater</code> infers spatial topologies (<code>HOLDS</code>, <code>SUPPORTS</code>, <code>CONTAINS</code>).</p>
-                </div>
-              </div>
-
-              <div class="flow-arrow-down">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
-              </div>
-
-              <!-- Node 3 -->
-              <div class="flow-node">
-                <div class="node-icon-box">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 14 14"></polyline></svg>
-                </div>
-                <div class="node-content">
-                  <h4>3. PDDLStream Task &amp; Motion Planner</h4>
-                  <p>FastDownward symbolic planner evaluates feasibility while IKFast / TracIK solves whole-body inverse kinematics.</p>
-                </div>
-              </div>
-
-              <div class="flow-arrow-down">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
-              </div>
-
-              <!-- Node 4 -->
-              <div class="flow-node" style="border-color: rgba(22, 163, 74, 0.35); background: #f0fdf4;">
-                <div class="node-icon-box" style="background: rgba(22, 163, 74, 0.15); border-color: rgba(22, 163, 74, 0.3); color: #15803d;">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
-                </div>
-                <div class="node-content">
-                  <h4 style="color: #15803d;">4. Dynamic Recovery Feedback Loop</h4>
-                  <p>If physical state diverges (e.g. <code>OBJECT_MOVED</code>), <code>EventManager</code> triggers <code>DynamicReplanner</code> to recompute recovery waypoints safely.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- AI Runtime Modules Box (Replaces Code Box) -->
-          <div class="arch-modules-box">
-            <h3 style="margin-bottom: 0.5rem; font-size: 1.25rem; color: var(--text-main);">Core AI Runtime Subsystems</h3>
-            <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 1.25rem; line-height: 1.5;">
-              Key software subsystems orchestrated within the PyBullet simulation to achieve continuous state synchronization and disturbance recovery.
-            </p>
-
-            <div class="modules-list">
-              <!-- Module 1 -->
-              <div class="module-card">
-                <div class="module-top">
-                  <span class="module-name">AIRuntime Coordinator</span>
-                  <span class="module-tag">Orchestration</span>
-                </div>
-                <p class="module-desc">
-                  Primary synchronization loop bridging physical PyBullet physics steps with high-level cognitive layers. Executes tick-level updates of entity poses and topological links.
-                </p>
-              </div>
-
-              <!-- Module 2 -->
-              <div class="module-card">
-                <div class="module-top">
-                  <span class="module-name">DynamicReplanner Hook</span>
-                  <span class="module-tag">PDDLStream Agent</span>
-                </div>
-                <p class="module-desc">
-                  Directly embedded within <code>pddlstream_agent.py</code>. Intercepts perturbation events during task execution, immediately flags invalid steps, and triggers symbolic recovery re-planning.
-                </p>
-              </div>
-
-              <!-- Module 3 -->
-              <div class="module-card">
-                <div class="module-top">
-                  <span class="module-name">Graph &amp; Relationship Updaters</span>
-                  <span class="module-tag">Topology Engine</span>
-                </div>
-                <p class="module-desc">
-                  Maintains the live semantic Scene Graph. Tracks continuous coordinate transforms and evaluates spatial relations (<code>HOLDS</code>, <code>SUPPORTS</code>, <code>CONTAINS</code>) in real time.
-                </p>
-              </div>
-
-              <!-- Module 4 -->
-              <div class="module-card">
-                <div class="module-top">
-                  <span class="module-name">EventManager &amp; Debouncing</span>
-                  <span class="module-tag">Disturbance Filtering</span>
-                </div>
-                <p class="module-desc">
-                  Listens for physical anomalies (<code>OBJECT_MOVED</code>, <code>OBJECT_DROPPED</code>) and filters transient physics jitter using temporal debouncing before alerting the planner.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 5: Dynamic Disturbance Matrix -->
+    <!-- Section 8: Dynamic Disturbance Matrix (T1–T12) & Recovery Banner -->
     <section id="matrix" class="section">
       <div class="container">
         <div class="section-header">
-          <span class="section-tag">Validation Matrix</span>
-          <h2 class="section-title">Dynamic Environment Test Matrix (T1 – T12)</h2>
+          <span class="section-tag">Stress-Test Matrix</span>
+          <h2 class="section-title">Dynamic Perturbation Test Matrix (T1 – T12)</h2>
           <p class="section-desc">
             Systematic perturbation test cases defined in Slide 14 to evaluate world model resilience, state tracking, and replanning triggers under unexpected environmental changes.
           </p>
@@ -691,7 +1495,7 @@
           <div class="matrix-card">
             <div class="matrix-top"><span class="matrix-id">TEST T9</span><span class="matrix-status-dot"></span></div>
             <h5>Microwave State</h5>
-            <p>Monitors closed → open transitions; updates container state before reaching into chamber.</p>
+            <p>Monitors closed &rarr; open transitions; updates container state before reaching into chamber.</p>
           </div>
           <div class="matrix-card">
             <div class="matrix-top"><span class="matrix-id">TEST T10</span><span class="matrix-status-dot"></span></div>
@@ -710,12 +1514,12 @@
           </div>
         </div>
 
-        <!-- Environment B Recovery Banner -->
+        <!-- Recovery Banner -->
         <div class="recovery-banner">
           <div class="recovery-text">
-            <h4>Environment B Dynamic Recovery Loop Validated ✅</h4>
+            <h4>Closed-Loop Dynamic Recovery &amp; Obstacle Avoidance Validated &check;</h4>
             <p>
-              During stress testing with moving obstacles at (0.5, 0.5, 0.45), our <code>DynamicReplanner</code> successfully detected the disruption, suspended the old trajectory, computed 3 fresh recovery waypoints: <code>[(0.0, -0.85, 0.0), (1.0, -0.85, 0.0), (1.8, -0.7, 0.0)]</code>, and achieved target contact with zero deviation!
+              Across both stress-test benchmarks (in-flight target disturbance in Run 1 and moving human/cube dynamic obstacle avoidance in Run 2), our <code>DynamicReplanner</code> successfully identified spatial changes, re-evaluated candidate targets, and achieved final task goals with <strong>0.0000m error</strong> and <strong>100% Task Success</strong>.
             </p>
           </div>
           <div class="recovery-metric-box">
@@ -726,7 +1530,7 @@
       </div>
     </section>
 
-    <!-- Section 6: Research Team & Mentors -->
+    <!-- Section 9: Research Team & Mentors -->
     <section id="team" class="section alt-bg">
       <div class="container">
         <div class="section-header">
@@ -825,12 +1629,12 @@
           </p>
         </div>
         <div>
-          <h5 style="color: #0f172a; margin-bottom: 0.4rem; font-size: 0.9rem;">References &amp; Tools</h5>
+          <h5 style="color: #0f172a; margin-bottom: 0.4rem; font-size: 0.9rem;">References &amp; Core Stack</h5>
           <p style="font-size: 0.82rem; line-height: 1.6; color: #64748b;">
-            • Yang et al., <em>Guiding Long-Horizon TAMP with VLMs</em> (ICRA 2025)<br>
-            • PDDLStream Planning Framework (Caelan Garrett)<br>
-            • Kitchen Worlds &amp; PyBullet Planning Stack<br>
-            • PAL Robotics TIAGo &amp; Willow Garage PR2
+            &bull; Yang et al., <em>Guiding Long-Horizon TAMP with VLMs</em> (ICRA 2025)<br>
+            &bull; PDDLStream Planning Framework (Caelan Garrett)<br>
+            &bull; Kitchen Worlds &amp; PyBullet Planning Stack<br>
+            &bull; Willow Garage PR2 &amp; PAL Robotics TIAGo
           </p>
         </div>
       </div>
