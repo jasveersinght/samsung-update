@@ -744,6 +744,114 @@
             </table>
           </div>
         </div>
+
+        <!-- 2D Occupancy Grid Deep-Dive & Visual Output -->
+        <div class="occupancy-showcase-card" id="occupancy-grid-details">
+          <div class="metric-deep-header">
+            <span class="metric-num-badge">Spatial Representation</span>
+            <span class="metric-role-tag">pr2_fullbody_collision_grid.png</span>
+          </div>
+          <h3 class="ss-title" style="font-size: 1.35rem;">2D Occupancy Grid: Converting the PyBullet Kitchen into a Traversability Map</h3>
+          <p class="ss-summary" style="margin-bottom: 0.75rem;">
+            The occupancy grid is a <strong>2D map that tells the PR2 robot which areas it can move through and which areas it must avoid</strong>&mdash;converting our PyBullet kitchen into <strong>17,766</strong> small 5 cm &times; 5 cm squares (<code>0.05 &times; 0.05 = 0.0025 m&sup2;</code> per cell).
+          </p>
+
+          <div class="occupancy-grid-layout">
+            <!-- Left: Visual Map Output & Composition -->
+            <div>
+              <div class="occupancy-img-card" onclick="openMediaModal('pr2_occupancy_grid.jpg', 'image', '2D Full-Body Collision Occupancy Grid (94 x 189 cells, 0.05 m resolution): 14,485 Free cells (81.52%) and 3,281 Occupied cells (18.48%).')">
+                <img src="pr2_occupancy_grid.jpg" alt="2D Full-Body Collision Occupancy Grid Output">
+                <div class="ss-badge-overlay">2D Occupancy Grid &bull; 94 &times; 189</div>
+                <div class="ss-click-hint">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  </svg>
+                  Enlarge Map Output
+                </div>
+              </div>
+
+              <!-- Map Composition Breakdown -->
+              <div style="margin-top: 1rem; background: #f8fafc; border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1rem;">
+                <h4 style="font-size: 0.92rem; margin-bottom: 0.5rem;">3. What Our Actual Full-Body Map Contains</h4>
+                <table class="risk-table" style="margin-top: 0;">
+                  <tbody>
+                    <tr><td><strong>Free Cells (<code>0</code>)</strong></td><td><strong>14,485</strong> (81.52% traversable)</td></tr>
+                    <tr><td><strong>Occupied Cells (<code>1</code>)</strong></td><td><strong>3,281</strong> (18.48% blocked)</td></tr>
+                    <tr><td><strong>Unknown Cells (<code>-1</code>)</strong></td><td><strong>0</strong> (0% &mdash; fully classified)</td></tr>
+                    <tr><td><strong>Area per Cell</strong></td><td><code>0.05 &times; 0.05 = 0.0025 m&sup2;</code></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Right: 5-Part Technical Breakdown -->
+            <div style="display: flex; flex-direction: column; gap: 1.15rem;">
+              <!-- 1. Cell Meanings -->
+              <div>
+                <h4 style="font-size: 0.98rem; font-weight: 800;">1. Discrete Cell Labels (Not Probabilities)</h4>
+                <div class="cell-legend-row">
+                  <div class="cell-legend-box free">
+                    <div style="font-weight: 800; font-size: 0.85rem; color: #15803d;">0 &ndash; FREE</div>
+                    <div style="font-size: 0.78rem; color: #166534; margin-top: 0.2rem;">Robot can plan a path through this cell.</div>
+                  </div>
+                  <div class="cell-legend-box occupied">
+                    <div style="font-weight: 800; font-size: 0.85rem; color: #0f172a;">1 &ndash; OCCUPIED</div>
+                    <div style="font-size: 0.78rem; color: var(--text-secondary); margin-top: 0.2rem;">Overlaps an obstacle or blocked region; must avoid.</div>
+                  </div>
+                  <div class="cell-legend-box unknown">
+                    <div style="font-weight: 800; font-size: 0.85rem; color: #b45309;">&minus;1 &ndash; UNKNOWN</div>
+                    <div style="font-size: 0.78rem; color: #92400e; margin-top: 0.2rem;">Unclassified cell; planner treats as blocked by default.</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 2. Dimensions -->
+              <div>
+                <h4 style="font-size: 0.98rem; font-weight: 800;">2. Exact Grid Dimensions</h4>
+                <p style="font-size: 0.84rem; color: var(--text-secondary); margin-top: 0.25rem;">
+                  Width: <strong>94 cells</strong> (~<strong>4.70 m</strong>) &bull; Height: <strong>189 cells</strong> (~<strong>9.45 m</strong>) &bull; Total: <strong>17,766 cells</strong> &bull; Resolution: <strong>0.05 m (5 cm)</strong>.
+                </p>
+              </div>
+
+              <!-- 4. How we created it -->
+              <div>
+                <h4 style="font-size: 0.98rem; font-weight: 800;">4. Automated Collision-Derived Creation (Not Manually Drawn)</h4>
+                <ul class="occ-steps-list">
+                  <li><span class="occ-step-num">1</span><span>Loaded the PyBullet kitchen environment and PR2 robot.</span></li>
+                  <li><span class="occ-step-num">2</span><span>Divided the kitchen floor space into 5 cm &times; 5 cm cells.</span></li>
+                  <li><span class="occ-step-num">3</span><span>Virtually positioned the PR2 at each cell centre.</span></li>
+                  <li><span class="occ-step-num">4</span><span>Checked the robot's full-body collision geometry against static kitchen objects.</span></li>
+                  <li><span class="occ-step-num">5</span><span>Marked cells with detected collisions or clearance violations as <code>OCCUPIED</code>.</span></li>
+                  <li><span class="occ-step-num">6</span><span>Marked collision-free in-bounds cells as <code>FREE</code>.</span></li>
+                  <li><span class="occ-step-num">7</span><span>Marked positions outside the kitchen floor boundary as <code>OCCUPIED</code>.</span></li>
+                </ul>
+                <div style="background: #fffbeb; border: 1px solid rgba(217, 119, 6, 0.3); border-radius: 6px; padding: 0.65rem 0.85rem; font-size: 0.8rem; color: #92400e; margin-top: 0.65rem;">
+                  <strong>Important Configuration Note:</strong> This full-body map was generated for a fixed robot heading (<code>&theta; = &pi;</code>) and the arm/torso configuration at map-generation time.
+                </div>
+              </div>
+
+              <!-- 5. How it helps our algorithms -->
+              <div>
+                <h4 style="font-size: 0.98rem; font-weight: 800;">5. How the Map Empowers Our Navigation Stack</h4>
+                <div class="occ-algo-chain">
+                  <div class="occ-algo-pill">Occupancy Grid<span>Free &amp; blocked space</span></div>
+                  <span style="color: var(--primary); font-weight: bold;">&rarr;</span>
+                  <div class="occ-algo-pill">A* Global Planner<span>Finds initial route</span></div>
+                  <span style="color: var(--primary); font-weight: bold;">&rarr;</span>
+                  <div class="occ-algo-pill">D* Lite<span>Repairs route on changes</span></div>
+                  <span style="color: var(--primary); font-weight: bold;">&rarr;</span>
+                  <div class="occ-algo-pill">DWA Controller<span>Safe local velocity</span></div>
+                  <span style="color: var(--primary); font-weight: bold;">&rarr;</span>
+                  <div class="occ-algo-pill" style="background:#f0fdf4; border-color:rgba(22,163,74,0.35); color:#15803d;">PR2 Movement<span>Collision-free goal</span></div>
+                </div>
+                <div style="background: #eff6ff; border: 1px solid rgba(0, 87, 255, 0.25); border-radius: 8px; padding: 0.85rem 1rem; font-size: 0.84rem; color: #1e40af; margin-top: 0.85rem; line-height: 1.5;">
+                  <strong>Key Research Contribution:</strong> Beyond creating the static collision grid, our contribution is <strong>dynamically updating the grid when the environment changes</strong> and using that updated spatial information to repair and recover the PR2's navigation route in real time.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 

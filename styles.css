@@ -2342,3 +2342,130 @@ video:not([paused]) + .video-overlay-play {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   2D Occupancy Grid Deep-Dive Showcase
+   ========================================================================== */
+.occupancy-showcase-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  box-shadow: var(--shadow-sm);
+  margin-top: 1.75rem;
+}
+
+.occupancy-grid-layout {
+  display: grid;
+  grid-template-columns: 0.95fr 1.25fr;
+  gap: 2rem;
+  align-items: start;
+  margin-top: 1.25rem;
+}
+
+.occupancy-img-card {
+  background: #f8fafc;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  position: relative;
+}
+
+.occupancy-img-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: var(--primary);
+}
+
+.occupancy-img-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.cell-legend-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-top: 0.85rem;
+}
+
+.cell-legend-box {
+  border-radius: var(--radius-sm);
+  padding: 0.75rem;
+  border: 1px solid var(--border-light);
+  background: #ffffff;
+}
+
+.cell-legend-box.free { border-left: 4px solid #16a34a; background: #f0fdf4; }
+.cell-legend-box.occupied { border-left: 4px solid #0f172a; background: #f8fafc; }
+.cell-legend-box.unknown { border-left: 4px solid #d97706; background: #fffbeb; }
+
+.occ-steps-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-top: 0.65rem;
+}
+
+.occ-steps-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.occ-step-num {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--primary-subtle);
+  color: var(--primary);
+  font-weight: 800;
+  font-size: 0.72rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.occ-algo-chain {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  margin-top: 0.85rem;
+}
+
+.occ-algo-pill {
+  background: #eff6ff;
+  border: 1px solid rgba(0, 87, 255, 0.25);
+  color: #1e40af;
+  border-radius: var(--radius-sm);
+  padding: 0.45rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: flex;
+  flex-direction: column;
+}
+
+.occ-algo-pill span {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 960px) {
+  .occupancy-grid-layout {
+    grid-template-columns: 1fr;
+  }
+  .cell-legend-row {
+    grid-template-columns: 1fr;
+  }
+}

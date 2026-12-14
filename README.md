@@ -71,6 +71,10 @@ Or open `index.html` directly in any modern browser (Chrome, Edge, Firefox).
   5. **D* Lite (`navigation/dstar_lite.py`):** Incrementally repairs `625` affected vertices into a `106`-cell detour route in `109.246 ms`.
   6. **DWA Local Controller (`navigation/local_controller.py`):** Samples `(vx, vy)` velocity commands (`0.20 m/s` max, `Δt = 0.10 s`, `1.0 s` horizon).
   7. **Kinematic Executor (`navigation/kinematic_executor.py`):** Executes `274` control cycles with 5 intermediate collision checks per step, travelling `6.2565 m` in `41.862 s` to reach within `0.0996 m` of the goal (`GOAL_REACHED`).
+* **2D Occupancy Grid Breakdown (`pr2_occupancy_grid.jpg`):**
+  * **Discrete Cell Labels:** `0 – FREE`, `1 – OCCUPIED`, `-1 – UNKNOWN` (treated as blocked by default).
+  * **Dimensions & Cell Area:** `94 × 189 = 17,766` cells at `0.05 m` (`4.70 m × 9.45 m`, `0.0025 m²` per cell); `14,485` free (`81.52%`), `3,281` occupied (`18.48%`), `0` unknown.
+  * **Automated Creation:** Virtually positioned the PR2 at each cell centre at fixed heading (`θ = π`), checked full-body collision geometry against static kitchen obstacles, and marked out-of-bounds floor regions as occupied.
 
 #### B. Run 2: Dynamic Target Selection & Obstacle Avoidance (`new 2.webm` / `new_2.mp4`)
 * **Title:** Dynamic Target Selection & Obstacle Avoidance (Bottle Pickup with Moving Human & Dynamic Cube)
