@@ -58,9 +58,21 @@ Or open `index.html` directly in any modern browser (Chrome, Edge, Firefox).
 
 ---
 
-### 3. ⭐ Current Active Sprint Updates (October 2026: Run 1 & Run 2)
+### 3. ⭐ Current Active Sprint Updates (Run 3 – Dec 2026, Run 2 & Run 1)
 
-#### A. Latest Run 2: Dynamic Target Selection & Obstacle Avoidance (`new 2.webm` / `new_2.webm`)
+#### A. Latest Run 3 (Dec 2026): Dynamic Environment-Aware PR2 Navigation (`new_3.mp4` / `new_3.webm`)
+* **Title:** Dynamic Environment-Aware PR2 Navigation | PyBullet Kitchen Simulation (`A* + D* Lite + DWA`)
+* **Video Files:** `new_3.mp4` (2.7 MB faststart MP4) & `new_3.webm` (5.1 MB WebM)
+* **7-Stage Navigation Pipeline:**
+  1. **PyBullet Kitchen:** PR2 robot & static kitchen geometry (Counter, Braiser, Oven, Dishwasher, Basin, Fridge).
+  2. **Static Occupancy Grid (`navigation/occupancy_grid.py`):** Collision-derived `94 × 189` grid (`17,766` cells at `0.05 m` resolution; `14,485` free `81.52%`, `3,281` occupied `18.48%`).
+  3. **A* Global Planner (`navigation/astar.py`):** Initial `111`-cell route (`129.468` grid units = `6.4734 m`).
+  4. **Dynamic Obstacle Layer (`navigation/dynamic/obstacle_layer.py`):** Converts PyBullet AABB + `0.45 m` margin into `529` changed occupancy cells in `8.294 ms`.
+  5. **D* Lite (`navigation/dstar_lite.py`):** Incrementally repairs `625` affected vertices into a `106`-cell detour route in `109.246 ms`.
+  6. **DWA Local Controller (`navigation/local_controller.py`):** Samples `(vx, vy)` velocity commands (`0.20 m/s` max, `Δt = 0.10 s`, `1.0 s` horizon).
+  7. **Kinematic Executor (`navigation/kinematic_executor.py`):** Executes `274` control cycles with 5 intermediate collision checks per step, travelling `6.2565 m` in `41.862 s` to reach within `0.0996 m` of the goal (`GOAL_REACHED`).
+
+#### B. Run 2: Dynamic Target Selection & Obstacle Avoidance (`new 2.webm` / `new_2.mp4`)
 * **Title:** Dynamic Target Selection & Obstacle Avoidance (Bottle Pickup with Moving Human & Dynamic Cube)
 * **Video File:** `new_2.webm` (11.0 MB WebM)
 * **7-Step Process Walkthrough:**
@@ -73,7 +85,7 @@ Or open `index.html` directly in any modern browser (Chrome, Edge, Firefox).
   7. **Bottle Pickup:** After reaching the selected approach position, the PR2 moves its arm toward the bottle, closes the gripper, and lifts the bottle.
 * **Expected Outcome:** The PR2 dynamically chooses between alternative counter approach positions, adapts its navigation to moving obstacles, and proceeds to bottle pickup with 100% success.
 
-#### B. Active Run 1: In-Flight Disturbance Recovery (`new 1 .mp4` / `new_1.mp4`)
+#### C. Active Run 1: In-Flight Disturbance Recovery (`new 1 .mp4` / `new_1.mp4`)
 * **Title:** In-Flight Cabbage Disturbance Recovery & Dynamic Decision Engine Run
 * **Video File:** `new_1.mp4` (7.2 MB MP4)
 * **Experimental Trial 1:** PR2 mobile manipulator performing cabbage retrieval in the upgraded Kitchen World. At $t = 0.40\text{ s}$, an exogenous disturbance displaces the cabbage. The Scene Graph detects movement in $0.33\text{ s}$, the Decision Engine assesses geometric clearance, triggers PDDLStream replanning ($3.50\text{ s}$), and executes recovery to the counter with 100% task completion.
@@ -131,9 +143,10 @@ PDDLStream Feedback Loop
 
 ---
 
-### 6. Integrated Media Catalog (All 9 Demonstrations)
-1. `new_2.webm` (`new 2.webm`) — **⭐ LATEST RUN (Run 2):** Dynamic Target Selection & Obstacle Avoidance (Bottle Pickup).
-2. `new_1.mp4` (`new 1 .mp4`) — **⭐ ACTIVE SPRINT (Run 1):** In-Flight Cabbage Disturbance Recovery & Decision Metrics.
+### 6. Integrated Media Catalog (All 10 Demonstrations)
+1. `new_3.mp4` (`new_3.webm`) — **⭐ NEWEST RUN (Run 3 – Dec 2026):** Dynamic Environment-Aware PR2 Navigation (`A* + D* Lite + DWA`).
+2. `new_2.mp4` (`new_2.webm`) — **⭐ CURRENT SPRINT (Run 2):** Dynamic Target Selection & Obstacle Avoidance (Bottle Pickup).
+3. `new_1.mp4` (`new 1 .mp4`) — **⭐ CURRENT SPRINT (Run 1):** In-Flight Cabbage Disturbance Recovery & Decision Metrics.
 3. `replanning.webm` — **PAST SPRINT:** Dynamic Replanning in Upgraded Kitchen World.
 4. `cabbage.webm` — Baseline: Cabbage Retrieval from Refrigerator.
 5. `cabbage_with_screen_graph.webm` — Scene Graph: Real-Time World Model Overlay.

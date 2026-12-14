@@ -21,12 +21,12 @@
       <ul class="nav-links">
         <li><a href="#foundations">Foundations</a></li>
         <li><a href="#milestones">Past Milestones</a></li>
-        <li><a href="#current-update" class="highlight-nav">⭐ Current Updates (2 Runs)</a></li>
-        <li><a href="#target-selection-process">Target Selection (7 Steps)</a></li>
+        <li><a href="#current-update" class="highlight-nav">⭐ Current Updates (3 Runs)</a></li>
+        <li><a href="#dynamic-navigation">Dynamic Nav (A*+D* Lite)</a></li>
+        <li><a href="#target-selection-process">Target Selection</a></li>
         <li><a href="#closed-loop-arch">Architecture</a></li>
         <li><a href="#metrics-framework">7 Metrics</a></li>
-        <li><a href="#metrics-synthesis">Synthesis &amp; Stack</a></li>
-        <li><a href="#demos">Demos (9)</a></li>
+        <li><a href="#demos">Demos (10)</a></li>
         <li><a href="#matrix">T1–T12 Matrix</a></li>
         <li><a href="#team">Team</a></li>
       </ul>
@@ -203,15 +203,15 @@
               <span class="phase-number">Phase 3</span>
               <span class="phase-status completed">✓ Past Work</span>
             </div>
-            <h3 class="phase-title">Dynamic Replanning Architecture</h3>
+            <h3 class="phase-title">Dynamic Replanning &amp; Kitchen Upgrade</h3>
             <p class="phase-desc">
-              Constructed the initial bridge connecting physical environment disturbances with automated recovery trajectory re-planning.
+              Constructed the upgraded PyBullet Kitchen World environment and bridged physical disturbances with PDDLStream trajectory recovery.
             </p>
             <ul class="phase-items">
-              <li><span>✓</span> Dynamic replanner bridge to PDDLStream agent</li>
+              <li><span>✓</span> Upgraded Kitchen World (appliances &amp; stations)</li>
+              <li><span>✓</span> Dynamic replanner hook in <code>pddlstream_agent.py</code></li>
               <li><span>✓</span> Environment B Stress Test: 0.0000m recovery error</li>
-              <li><span>✓</span> Perturbation triggers: <code>OBJECT_MOVED</code></li>
-              <li><span>✓</span> Dynamic recovery waypoint synthesis logic</li>
+              <li><span>✓</span> Captured demonstration: <code>replanning.webm</code></li>
             </ul>
           </div>
 
@@ -221,48 +221,116 @@
               <span class="phase-number">Phase 4</span>
               <span class="phase-status completed">✓ Past Sprint</span>
             </div>
-            <h3 class="phase-title">Kitchen World Upgrade &amp; Replanning</h3>
+            <h3 class="phase-title">Decision Engine &amp; Target Selection</h3>
             <p class="phase-desc">
-              Constructed the upgraded PyBullet Kitchen World environment and completed initial dynamic replanning validation with <code>replanning.webm</code>.
+              Deployed our 7-metric Decision Engine for in-flight cabbage disturbance recovery (Run 1) and multi-target bottle pickup (Run 2).
             </p>
             <ul class="phase-items">
-              <li><span>✓</span> Upgraded Kitchen World (appliances &amp; stations)</li>
-              <li><span>✓</span> Direct runtime hook in <code>pddlstream_agent.py</code></li>
-              <li><span>✓</span> In-flight disturbance testing with debouncing</li>
-              <li><span>✓</span> Zero-divergence recovery in cabbage runtime log</li>
-              <li><span>✓</span> Captured demonstration: <code>replanning.webm</code></li>
+              <li><span>✓</span> Run 1: In-flight cabbage recovery (0.33s detect)</li>
+              <li><span>✓</span> Run 2: Dynamic Target 1 &amp; 2 bottle pickup</li>
+              <li><span>✓</span> Semantic obstacle filtering &amp; path clearance</li>
+              <li><span>✓</span> Captured runs: <code>new_1.mp4</code> &amp; <code>new_2.mp4</code></li>
             </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 3: ⭐ CURRENT UPDATES — Active Sprint (October 2026: Run 1 & Run 2) -->
+    <!-- Section 3: ⭐ CURRENT UPDATES — Active Sprint (December 2026: Run 3 + Earlier Runs) -->
     <section id="current-update" class="section">
       <div class="container">
         <div class="section-header">
-          <span class="section-tag" style="background: #eff6ff; color: #0057ff; border: 1px solid rgba(0,87,255,0.3); font-weight: 800;">⭐ Active Current Sprint • October 2026</span>
-          <h2 class="section-title">Current Major Updates: Dynamic Replanning &amp; Target Selection</h2>
+          <span class="section-tag" style="background: #eff6ff; color: #0057ff; border: 1px solid rgba(0,87,255,0.3); font-weight: 800;">⭐ Active Current Sprint • December 2026</span>
+          <h2 class="section-title">Current Update: Dynamic Environment-Aware PR2 Navigation</h2>
           <p class="section-desc">
-            Two active experimental runs evaluating closed-loop disturbance recovery and multi-target adaptive navigation under dynamic moving obstacles.
+            Our newest milestone: Full-body collision-derived occupancy grid mapping, initial A* global path planning, real-time PyBullet AABB dynamic obstacle updates, D* Lite incremental route repair, and DWA collision-checked execution.
           </p>
         </div>
 
         <!-- Sprint Run Switcher Tabs -->
         <div class="sprint-run-tabs">
-          <button class="run-tab-btn active" onclick="switchRunTab('run2', this)">
+          <button class="run-tab-btn active" onclick="switchRunTab('run3', this)">
             <span class="pulse-dot"></span>
-            ⭐ Latest: Run 2 (Dynamic Target Selection &amp; Bottle Pickup)
+            ⭐ Latest: Run 3 (A* + D* Lite + DWA Dynamic Navigation)
+          </button>
+          <button class="run-tab-btn" onclick="switchRunTab('run2', this)">
+            Run 2 (Target Selection &amp; Bottle Pickup)
           </button>
           <button class="run-tab-btn" onclick="switchRunTab('run1', this)">
             Run 1 (Cabbage Disturbance Recovery)
           </button>
           <button class="run-tab-btn" onclick="switchRunTab('all', this)">
-            View Both Runs
+            View All 3 Runs
           </button>
         </div>
 
         <div class="dual-runs-container">
+          <!-- Featured Run 3: Dynamic Environment-Aware PR2 Navigation (Dec 2026) -->
+          <div class="current-hero-card sprint-run-card" data-run="run3" style="border: 2px solid rgba(0, 87, 255, 0.45); box-shadow: 0 12px 36px rgba(0, 87, 255, 0.14);">
+            <div class="current-hero-grid">
+              <!-- Left: Video Demo -->
+              <div class="current-video-box">
+                <video controls autoplay muted playsinline loop poster="new_3_poster.jpg" style="width: 100%; height: 100%; object-fit: cover;">
+                  <source src="new_3.mp4" type="video/mp4">
+                  <source src="new_3.webm" type="video/webm">
+                  Your browser does not support HTML5 video.
+                </video>
+                <div class="current-pulse-badge" style="border-color: rgba(34, 197, 94, 0.5); color: #4ade80;">
+                  <span class="pulse-dot"></span>
+                  ⭐ NEWEST UPLOAD • RUN 3 (DEC 2026 • GOAL_REACHED)
+                </div>
+              </div>
+
+              <!-- Right: Content & Telemetry -->
+              <div class="current-hero-content">
+                <div>
+                  <div class="latest-badge-row">
+                    <span class="ss-pill primary" style="background:#0057ff; color:#ffffff;">⭐ Latest Work (Dec 2026)</span>
+                    <span class="ss-pill success">A* + D* Lite + DWA</span>
+                    <span class="ss-pill">Full-Body Collision Grid</span>
+                    <span class="ss-pill">GOAL_REACHED</span>
+                  </div>
+                  <h3 class="latest-title">Dynamic Environment-Aware PR2 Navigation (Run 3)</h3>
+                  <p class="latest-desc">
+                    Running in the PyBullet Kitchen simulation (<code>Python 3.8.20</code>), the PR2 computes an initial <code>111</code>-cell global path from <code>(1.79, 6.00, &pi;)</code> to <code>(4.14, 0.50) m</code> via <strong>A*</strong> on a <code>94 &times; 189</code> (5 cm) full-body collision occupancy grid. After <code>0.296 m</code> of travel, a dynamic box obstacle (<code>0.24 &times; 0.24 &times; 0.80 m</code>) spawns on route index <code>30</code>. The <strong>Dynamic Obstacle Layer</strong> updates <code>529</code> occupancy cells (<code>0.45 m</code> margin) in <code>8.294 ms</code>, <strong>D* Lite</strong> incrementally repairs <code>625</code> vertices into a <code>106</code>-cell detour in <code>109.246 ms</code>, and <strong>DWA + Kinematic Executor</strong> navigate <code>6.2565 m</code> over <code>274</code> control cycles to reach within <code>0.0996 m</code> of the goal with zero collision rollbacks.
+                  </p>
+
+                  <!-- Telemetry Row -->
+                  <div class="telemetry-row">
+                    <div class="telemetry-item">
+                      <span class="telemetry-val">23.49 ms</span>
+                      <span class="telemetry-lbl">Detection Latency</span>
+                    </div>
+                    <div class="telemetry-item">
+                      <span class="telemetry-val">109.25 ms</span>
+                      <span class="telemetry-lbl">D* Lite Repair</span>
+                    </div>
+                    <div class="telemetry-item">
+                      <span class="telemetry-val">6.2565 m</span>
+                      <span class="telemetry-lbl">Travelled (274 Cycles)</span>
+                    </div>
+                    <div class="telemetry-item">
+                      <span class="telemetry-val" style="color: #16a34a;">0.0996 m</span>
+                      <span class="telemetry-lbl">Final Goal Error</span>
+                    </div>
+                  </div>
+
+                  <div style="background: #f0fdf4; border: 1px solid rgba(22,163,74,0.3); border-radius: 8px; padding: 0.85rem 1.15rem; font-size: 0.86rem; color: #166534; line-height: 1.5;">
+                    <strong>Verified Outcome (<code>GOAL_REACHED</code>):</strong> Completed end-to-end in <code>41.862 s</code> with <code>8.294 ms</code> occupancy map update latency, <code>529</code> dynamically updated cells, and collision-free kinematic execution around the obstacle.
+                  </div>
+                </div>
+
+                <div class="latest-meta-bar" style="margin-top: 1.25rem;">
+                  <button class="latest-action-btn" onclick="openMediaModal('new_3.mp4', 'video', 'Current Update Run 3 (Dec 2026): Dynamic Environment-Aware PR2 Navigation using Full-Body Occupancy Grid, A*, Dynamic Obstacle Layer, D* Lite, and DWA.')">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                    Enlarge Cinema View
+                  </button>
+                  <a href="#dynamic-navigation" class="ss-pill primary" style="font-size: 0.82rem; padding: 0.45rem 1rem;">Full Technical Breakdown &darr;</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <!-- Featured Run 2: Dynamic Target Selection & Obstacle Avoidance (Bottle Pickup) -->
           <div class="current-hero-card sprint-run-card" data-run="run2" style="border: 2px solid rgba(0, 87, 255, 0.45); box-shadow: 0 12px 36px rgba(0, 87, 255, 0.14);">
             <div class="current-hero-grid">
@@ -405,8 +473,282 @@
       </div>
     </section>
 
+    <!-- Section 3B: Complete Technical Explanation — Dynamic Environment-Aware PR2 Navigation -->
+    <section id="dynamic-navigation" class="section alt-bg">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" style="background: #eff6ff; color: #0057ff; border: 1px solid rgba(0,87,255,0.25);">December 2026 Technical Deep Dive</span>
+          <h2 class="section-title">Dynamic Environment-Aware PR2 Navigation Pipeline</h2>
+          <p class="section-desc">
+            End-to-end implemented navigation pipeline in the PyBullet Kitchen simulation (Ubuntu 24.04, Python 3.8.20): collision-derived full-body occupancy mapping, A* global route planning, PyBullet AABB dynamic obstacle injection, D* Lite incremental route repair, DWA local trajectory control, and collision-checked kinematic execution.
+          </p>
+        </div>
+
+        <!-- 7-Stage Implemented Pipeline -->
+        <div class="nav-pipeline-strip">
+          <div class="nav-stage-card">
+            <span class="nav-stage-num">Stage 1</span>
+            <div class="nav-stage-title">PyBullet Kitchen</div>
+            <div class="nav-stage-role">PR2 robot &amp; static kitchen geometry (IDs 3, 4, 6, 7, 8, 9)</div>
+          </div>
+          <div class="nav-stage-card">
+            <span class="nav-stage-num">Stage 2</span>
+            <div class="nav-stage-title">Static Occupancy Grid</div>
+            <div class="nav-stage-role">Full-body collision-derived 2D grid (94 &times; 189 cells, 0.05 m)</div>
+          </div>
+          <div class="nav-stage-card">
+            <span class="nav-stage-num">Stage 3</span>
+            <div class="nav-stage-title">A* Global Planner</div>
+            <div class="nav-stage-role">8-connected octile search computing the 111-cell initial route</div>
+          </div>
+          <div class="nav-stage-card">
+            <span class="nav-stage-num">Stage 4</span>
+            <div class="nav-stage-title">Dynamic Obstacle Layer</div>
+            <div class="nav-stage-role">Converts obstacle AABB + 0.45 m margin into 529 updated cells</div>
+          </div>
+          <div class="nav-stage-card">
+            <span class="nav-stage-num">Stage 5</span>
+            <div class="nav-stage-title">D* Lite Replanner</div>
+            <div class="nav-stage-role">Incrementally repairs 625 vertices into a 106-cell detour route</div>
+          </div>
+          <div class="nav-stage-card">
+            <span class="nav-stage-num">Stage 6</span>
+            <div class="nav-stage-title">DWA Local Controller</div>
+            <div class="nav-stage-role">Samples (vx, vy) velocities &amp; scores clearance + path tracking</div>
+          </div>
+          <div class="nav-stage-card" style="border-top-color: #16a34a;">
+            <span class="nav-stage-num" style="color: #16a34a;">Stage 7</span>
+            <div class="nav-stage-title">Kinematic Executor</div>
+            <div class="nav-stage-role">5-substep collision-checked pose execution to GOAL_REACHED</div>
+          </div>
+        </div>
+
+        <!-- Exact Final-Run KPI Strip -->
+        <div class="nav-kpi-strip">
+          <div class="nav-kpi-box">
+            <span class="nav-kpi-val">23.493 ms</span>
+            <span class="nav-kpi-lbl">Detection Latency</span>
+            <span class="nav-kpi-sub">PyBullet AABB acquisition &amp; check</span>
+          </div>
+          <div class="nav-kpi-box">
+            <span class="nav-kpi-val">8.294 ms</span>
+            <span class="nav-kpi-lbl">Map Update Latency</span>
+            <span class="nav-kpi-sub">529 cells updated (0.45 m margin)</span>
+          </div>
+          <div class="nav-kpi-box">
+            <span class="nav-kpi-val">109.246 ms</span>
+            <span class="nav-kpi-lbl">D* Lite Repair Latency</span>
+            <span class="nav-kpi-sub">625 affected vertices &rarr; 106 cells</span>
+          </div>
+          <div class="nav-kpi-box" style="background: #f0fdf4; border-color: rgba(22, 163, 74, 0.35);">
+            <span class="nav-kpi-val" style="color: #16a34a;">GOAL_REACHED</span>
+            <span class="nav-kpi-lbl" style="color: #166534;">Final Status (41.862 s)</span>
+            <span class="nav-kpi-sub" style="color: #15803d;">6.2565 m travelled &bull; 0.0996 m error</span>
+          </div>
+        </div>
+
+        <!-- Technical Subsystems Grid (Environment, Grid, A*, D* Lite, Dynamic Layer, DWA) -->
+        <div class="nav-spec-grid">
+          <!-- Card 1: Environment & Full-Body Occupancy Grid -->
+          <div class="nav-spec-card">
+            <div class="metric-deep-header">
+              <span class="metric-num-badge">Environment &amp; Map</span>
+              <span class="metric-role-tag">PyBullet + Full-Body Grid</span>
+            </div>
+            <h3 class="ss-title">PyBullet Kitchen &amp; Collision-Derived Occupancy Grid</h3>
+            <p class="ss-summary">
+              Loaded with <code>connect(use_gui=True)</code> and <code>load_open_problem_kitchen(world)</code>. Static obstacle body IDs tracked by the executor: <strong>3</strong> (Counter), <strong>4</strong> (Braiser body), <strong>6</strong> (Oven), <strong>7</strong> (Dishwasher), <strong>8</strong> (Basin), and <strong>9</strong> (Fridge), with PR2 initial virtual base pose <code>(1.79, 6.00, &pi;)</code>.
+            </p>
+            <table class="risk-table">
+              <thead>
+                <tr><th>Grid Parameter</th><th>Measured Specification</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Dimensions &amp; Resolution</td><td><strong>94 &times; 189 cells</strong> (17,766 total) @ <strong>0.05 m/cell</strong></td></tr>
+                <tr><td>Mapped Extent &amp; Origin</td><td><strong>4.70 m &times; 9.45 m</strong> &bull; Origin <code>(-0.0364, -0.0218) m</code></td></tr>
+                <tr><td>Free Space (<code>0</code>)</td><td><strong>14,485 cells</strong> (81.52% traversable)</td></tr>
+                <tr><td>Occupied Space (<code>1</code>)</td><td><strong>3,281 cells</strong> (18.48% blocked via full-body links)</td></tr>
+                <tr><td>Collision Query</td><td><code>getClosestPoints(bodyA=robot, bodyB=obstacle, distance=0.02)</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Card 2: A* & D* Lite Global Planning + Repair -->
+          <div class="nav-spec-card">
+            <div class="metric-deep-header">
+              <span class="metric-num-badge">Global Planning</span>
+              <span class="metric-role-tag">A* + D* Lite Incremental Repair</span>
+            </div>
+            <h3 class="ss-title">A* Initialization &amp; D* Lite Route Repair</h3>
+            <p class="ss-summary">
+              <code>AStarPlanner</code> computes the initial route from start cell <code>(120, 36)</code> [<code>(1.7886, 6.0032) m</code>] to goal cell <code>(10, 83)</code> [<code>(4.1386, 0.5032) m</code>] using <code>f(n) = g(n) + h(n)</code> with 8-connected movement (cardinal 1, diagonal &radic;2, octile heuristic, no corner cutting).
+            </p>
+            <div class="metric-formula-box" style="margin: 0.25rem 0;">
+              rhs(s) = min<sub>s&prime; &isin; Succ(s)</sub> [c(s, s&prime;) + g(s&prime;)]
+              <div class="formula-expl">When dynamic cells change, <code>DStarLite</code> calls <code>update_obstacles(changed_cells)</code>, updates affected vertices (<code>625</code> vertices), tracks the robot via <code>move_start(current_cell)</code>, and returns the repaired collision-free route (<code>106</code> cells).</div>
+            </div>
+            <table class="risk-table">
+              <thead>
+                <tr><th>Planner Metric</th><th>Initial A*</th><th>D* Lite Repaired</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Route Length</td><td><strong>111 cells</strong></td><td><strong>106 cells</strong> (detour)</td></tr>
+                <tr><td>Grid Cost / Equivalent</td><td>129.468 units (6.4734 m)</td><td>625 vertices updated</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Card 3: Dynamic Obstacle Layer & DWA Local Controller -->
+          <div class="nav-spec-card">
+            <div class="metric-deep-header">
+              <span class="metric-num-badge">Dynamic Layer &amp; DWA</span>
+              <span class="metric-role-tag">AABB Updates + Velocity Control</span>
+            </div>
+            <h3 class="ss-title">Dynamic Obstacle Layer &amp; DWA Local Navigation</h3>
+            <p class="ss-summary">
+              <code>DynamicObstacleLayer</code> preserves the static occupancy grid while overlaying dynamic PyBullet AABB footprints (<code>p.getAABB</code>) and restoring original static values when obstacles move. The simulated dynamic box (<code>0.24 &times; 0.24 &times; 0.80 m</code>) was spawned at <code>(1.938636, 4.503182) m</code> (route index <code>30</code>) with a <code>0.45 m</code> margin (<code>529</code> changed cells).
+            </p>
+            <table class="risk-table">
+              <thead>
+                <tr><th>DWA Controller Parameter</th><th>Configured Value</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Max Linear X / Lateral Y Speed</td><td><strong>0.20 m/s</strong> / <strong>0.20 m/s</strong></td></tr>
+                <tr><td>Time Step (&Delta;t) &amp; Horizon</td><td><strong>0.10 s</strong> &bull; <strong>1.0 s</strong> prediction horizon</td></tr>
+                <tr><td>World-Frame Velocity Transform</td><td><code>vx_w = vx cos&theta; &minus; vy sin&theta;</code>, <code>vy_w = vx sin&theta; + vy cos&theta;</code></td></tr>
+                <tr><td>Kinematic Executor Substeps</td><td><strong>5 intermediate collision checks</strong> per command with rollback</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Card 4: Exact Final-Run Measurements Table -->
+          <div class="nav-spec-card">
+            <div class="metric-deep-header">
+              <span class="metric-num-badge">Measured Telemetry</span>
+              <span class="metric-role-tag">dynamic_live_results.json</span>
+            </div>
+            <h3 class="ss-title">Exact Final-Run Measurements</h3>
+            <table class="risk-table" style="margin-top: 0;">
+              <thead>
+                <tr><th>Metric</th><th>Final Successful Run</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Initial A* / Initial D* Lite Path</td><td><strong>111 cells</strong> / <strong>111 cells</strong></td></tr>
+                <tr><td>Obstacle Route Index &amp; Margin</td><td>Index <strong>30</strong> &bull; <strong>0.45 m</strong> margin (<strong>529</strong> cells changed)</td></tr>
+                <tr><td>D* Lite Vertices &amp; Initial Detour</td><td><strong>625</strong> affected vertices &rarr; <strong>106 cells</strong></td></tr>
+                <tr><td>Latencies (Detect / Map / Repair)</td><td><strong>23.493 ms</strong> / <strong>8.294 ms</strong> / <strong>109.246 ms</strong></td></tr>
+                <tr><td>Control Cycles &amp; Distance</td><td><strong>274 cycles</strong> &bull; <strong>6.2565 m</strong> travelled</td></tr>
+                <tr><td>Final Goal Distance &amp; Runtime</td><td><strong>0.0996 m</strong> (&lt; 0.10 m tol) &bull; <strong>41.862 s</strong> &bull; <code>GOAL_REACHED</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Chronological Sequence & Development Iterations -->
+        <div class="nav-spec-grid">
+          <!-- Chronological Sequence -->
+          <div class="nav-spec-card">
+            <h3 class="ss-title">Chronological Experiment Sequence (8 Steps)</h3>
+            <table class="risk-table" style="margin-top: 0;">
+              <thead>
+                <tr><th>Step</th><th>Execution Event</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>1. Environment</strong></td><td>PyBullet kitchen &amp; PR2 loaded at <code>(1.79, 6.00, &pi;)</code>.</td></tr>
+                <tr><td><strong>2. Initial Planning</strong></td><td>A* generated 111 cells; initial D* Lite generated 111 cells.</td></tr>
+                <tr><td><strong>3. Movement</strong></td><td>Robot followed A* route via DWA toward 0.30 m trigger.</td></tr>
+                <tr><td><strong>4. Obstacle Insertion</strong></td><td>At ~0.296 m travel, box spawned at <code>(1.938636, 4.503182) m</code>, index 30.</td></tr>
+                <tr><td><strong>5. Map Update</strong></td><td>PyBullet AABB + 0.45 m margin updated 529 occupancy cells.</td></tr>
+                <tr><td><strong>6. D* Lite Repair</strong></td><td>625 vertices updated; initial repaired detour contained 106 cells.</td></tr>
+                <tr><td><strong>7. Local Navigation</strong></td><td>DWA tracked updated route with 5-check collision verification.</td></tr>
+                <tr><td><strong>8. Goal</strong></td><td>Completed 274 control cycles; reached goal within 0.0996 m.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Development Iterations -->
+          <div class="nav-spec-card">
+            <h3 class="ss-title">Engineering Iterations &amp; Refinements</h3>
+            <table class="risk-table" style="margin-top: 0;">
+              <thead>
+                <tr><th>Iteration</th><th>Observed Behavior</th><th>Engineering Fix</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Base-link-only map</strong></td>
+                  <td>PR2 forearm collided with fridge despite base route being clear.</td>
+                  <td>Generated full-body collision map (<code>pr2_fullbody_collision_grid.npy</code>).</td>
+                </tr>
+                <tr>
+                  <td><strong>2 cm dynamic margin</strong></td>
+                  <td>D* Lite repaired route (49 cells), execution triggered rollback.</td>
+                  <td>Increased dynamic obstacle margin to <strong>0.45 m</strong> (529 cells).</td>
+                </tr>
+                <tr>
+                  <td><strong>45 cm margin, 3 m cap</strong></td>
+                  <td>Avoided obstacle and travelled 3.018 m to programmed limit.</td>
+                  <td>Increased <code>MAX_TRAVEL</code> from 3.0 m to <strong>8.0 m</strong>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Final run</strong></td>
+                  <td>Completed 274 control cycles and reached goal tolerance.</td>
+                  <td>Recorded verified end-to-end <code>GOAL_REACHED</code> run.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Demonstrated Capabilities & Implementation Files -->
+        <div class="nav-spec-grid">
+          <!-- Demonstrated Capabilities -->
+          <div class="nav-spec-card">
+            <h3 class="ss-title">Verified Demonstrated Capabilities</h3>
+            <table class="risk-table" style="margin-top: 0;">
+              <thead>
+                <tr><th>System Capability</th><th>Verification Status</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Static occupancy-grid generation (94 &times; 189)</td><td><span class="cap-badge-demo">&#10003; Demonstrated</span></td></tr>
+                <tr><td>Full-body collision-based mapping</td><td><span class="cap-badge-demo">&#10003; Demonstrated</span></td></tr>
+                <tr><td>Initial A* global path planning</td><td><span class="cap-badge-demo">&#10003; Demonstrated</span></td></tr>
+                <tr><td>Dynamic obstacle insertion in kitchen scene</td><td><span class="cap-badge-demo">&#10003; Demonstrated</span></td></tr>
+                <tr><td>PyBullet AABB-based obstacle observation</td><td><span class="cap-badge-demo">&#10003; Demonstrated</span></td></tr>
+                <tr><td>Dynamic occupancy grid update &amp; restoration</td><td><span class="cap-badge-demo">&#10003; Demonstrated</span></td></tr>
+                <tr><td>D* Lite incremental global route repair</td><td><span class="cap-badge-demo">&#10003; Demonstrated</span></td></tr>
+                <tr><td>DWA local trajectory navigation</td><td><span class="cap-badge-demo">&#10003; Demonstrated</span></td></tr>
+                <tr><td>Collision-checked kinematic execution</td><td><span class="cap-badge-demo">&#10003; Demonstrated</span></td></tr>
+                <tr><td>Goal reaching after obstacle insertion</td><td><span class="cap-badge-demo">&#10003; Demonstrated</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Implementation Files -->
+          <div class="nav-spec-card">
+            <h3 class="ss-title">Implementation Codebase Modules</h3>
+            <table class="risk-table" style="margin-top: 0;">
+              <thead>
+                <tr><th>Module File</th><th>Responsibility</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>navigation/occupancy_grid.py</code></td><td>Grid representation &amp; coordinate conversions</td></tr>
+                <tr><td><code>navigation/astar.py</code></td><td>Initial A* global path planning</td></tr>
+                <tr><td><code>navigation/dstar_lite.py</code></td><td>Incremental D* Lite global replanning</td></tr>
+                <tr><td><code>navigation/local_controller.py</code></td><td>DWA local trajectory controller</td></tr>
+                <tr><td><code>navigation/kinematic_executor.py</code></td><td>Collision-checked kinematic execution</td></tr>
+                <tr><td><code>navigation/dynamic/obstacle_layer.py</code></td><td>Dynamic AABB occupancy updates</td></tr>
+                <tr><td><code>evaluation/navigation_dynamic/dynamic_obstacle_live_demo.py</code></td><td>Live dynamic obstacle experiment runner</td></tr>
+                <tr><td><code>evaluation/navigation_dynamic/dynamic_live_results.json</code></td><td>Saved successful-run metrics</td></tr>
+                <tr><td><code>navigation/outputs/pr2_fullbody_collision_grid.npy</code></td><td>Full-body collision map used in experiment</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Dedicated Section: 7-Step Dynamic Target Selection Process -->
-    <section id="target-selection-process" class="section alt-bg">
+    <section id="target-selection-process" class="section">
       <div class="container">
         <div class="section-header">
           <span class="section-tag" style="background: #eff6ff; color: #0057ff; border: 1px solid rgba(0,87,255,0.25);">Algorithmic Walkthrough</span>
@@ -1181,27 +1523,56 @@
       <div class="container">
         <div class="section-header">
           <span class="section-tag">Recorded Demonstrations</span>
-          <h2 class="section-title">Video Demonstrations Catalog (All 9 Demos)</h2>
+          <h2 class="section-title">Video Demonstrations Catalog (All 10 Demos)</h2>
           <p class="section-desc">
-            Direct recordings from our PyBullet Kitchen World and dynamic stress-test environments covering baseline manipulation, scene graphs, target selection, and closed-loop recovery runs.
+            Direct recordings from our PyBullet Kitchen World and dynamic stress-test environments covering baseline manipulation, scene graphs, target selection, dynamic A*/D* Lite/DWA navigation, and closed-loop recovery runs.
           </p>
         </div>
 
         <!-- Filter Controls -->
         <div class="gallery-controls">
-          <button class="filter-btn active" onclick="filterVideos('all', this)">All Demos (9)</button>
-          <button class="filter-btn" onclick="filterVideos('current', this)">⭐ Current Updates (2)</button>
+          <button class="filter-btn active" onclick="filterVideos('all', this)">All Demos (10)</button>
+          <button class="filter-btn" onclick="filterVideos('current', this)">⭐ Current Updates (3)</button>
           <button class="filter-btn" onclick="filterVideos('pastsprint', this)">Past Sprint (1)</button>
           <button class="filter-btn" onclick="filterVideos('baseline', this)">Baseline Tasks (3)</button>
           <button class="filter-btn" onclick="filterVideos('worldmodel', this)">Scene Graph &amp; AI (2)</button>
-          <button class="filter-btn" onclick="filterVideos('recovery', this)">Dynamic Recovery (3)</button>
+          <button class="filter-btn" onclick="filterVideos('recovery', this)">Dynamic Recovery (4)</button>
         </div>
 
         <!-- Video Grid -->
         <div class="video-grid" id="videoGrid">
 
-          <!-- 1. Latest Upload: new 2 -->
-          <div class="video-card" data-category="current recovery" style="border: 2px solid rgba(0, 87, 255, 0.45); box-shadow: 0 6px 20px rgba(0, 87, 255, 0.12);">
+          <!-- 0. Newest Upload (Dec 2026): new 3 -->
+          <div class="video-card" data-category="current recovery" style="border: 2px solid rgba(0, 87, 255, 0.5); box-shadow: 0 6px 22px rgba(0, 87, 255, 0.14);">
+            <div class="video-player-container">
+              <video controls muted playsinline loop poster="new_3_poster.jpg" style="width: 100%; height: 100%; object-fit: cover;">
+                <source src="new_3.mp4" type="video/mp4">
+                <source src="new_3.webm" type="video/webm">
+              </video>
+              <div class="video-badge" style="color: #0057ff; border-color: rgba(0,87,255,0.4); background: #eff6ff;">
+                ⭐ Newest Upload • Run 3 (Dec 2026)
+              </div>
+            </div>
+            <div class="video-info">
+              <h4 class="video-title">Run 3: A* + D* Lite + DWA Dynamic Navigation</h4>
+              <p class="video-desc">
+                Dynamic obstacle avoidance on a 94&times;189 full-body collision occupancy grid: initial A* route (111 cells), obstacle injection at route index 30, Dynamic Obstacle Layer update (529 cells in 8.29 ms), D* Lite incremental repair (106 cells in 109.25 ms), and DWA execution to <code>GOAL_REACHED</code> (0.0996 m error).
+              </p>
+              <div class="video-tags">
+                <span class="tag-badge" style="background: #eff6ff; color: #0057ff; font-weight: 700;">Newest (Dec 2026)</span>
+                <span class="tag-badge">A* &amp; D* Lite</span>
+                <span class="tag-badge">DWA Controller</span>
+                <span class="tag-badge">GOAL_REACHED</span>
+              </div>
+              <button class="latest-action-btn" style="margin-top: 0.85rem; width: 100%; justify-content: center;" onclick="openMediaModal('new_3.mp4', 'video', 'Run 3 (Dec 2026): Dynamic Environment-Aware PR2 Navigation using Full-Body Occupancy Grid, A*, Dynamic Obstacle Layer, D* Lite, and DWA.')">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                Enlarge Cinema View
+              </button>
+            </div>
+          </div>
+
+          <!-- 1. Run 2: new 2 -->
+          <div class="video-card" data-category="current recovery" style="border: 2px solid rgba(0, 87, 255, 0.35);">
             <div class="video-player-container">
               <video controls muted playsinline loop poster="new_2_poster.jpg" style="width: 100%; height: 100%; object-fit: cover;">
                 <source src="new_2.mp4" type="video/mp4">
@@ -1209,16 +1580,16 @@
                 <source src="new 2.webm" type="video/webm">
               </video>
               <div class="video-badge" style="color: #0057ff; border-color: rgba(0,87,255,0.4); background: #eff6ff;">
-                ⭐ Latest Upload • Run 2
+                ⭐ Current Sprint • Run 2
               </div>
             </div>
             <div class="video-info">
               <h4 class="video-title">Run 2: Dynamic Target Selection &amp; Bottle Pickup</h4>
               <p class="video-desc">
-                Latest active test run: PR2 evaluates candidate targets near the counter, monitors moving human and cube obstacles, dynamically selects the safest approach, navigates with real-time clearance re-evaluation, and picks up the bottle.
+                PR2 evaluates candidate targets near the counter, monitors moving human and cube obstacles, dynamically selects the safest approach, navigates with real-time clearance re-evaluation, and picks up the bottle.
               </p>
               <div class="video-tags">
-                <span class="tag-badge" style="background: #eff6ff; color: #0057ff; font-weight: 700;">Latest Upload</span>
+                <span class="tag-badge" style="background: #eff6ff; color: #0057ff; font-weight: 700;">Current Sprint</span>
                 <span class="tag-badge">Target 1 &amp; 2</span>
                 <span class="tag-badge">Moving Human &amp; Cube</span>
                 <span class="tag-badge">Bottle Pickup</span>

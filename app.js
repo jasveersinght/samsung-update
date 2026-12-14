@@ -27,7 +27,7 @@ function filterVideos(category, btnElement) {
   });
 }
 
-// Switch between Active Sprint Runs (Run 2 vs Run 1 vs Both)
+// Switch between Active Sprint Runs (Run 3 vs Run 2 vs Run 1 vs All)
 function switchRunTab(runId, btnElement) {
   const buttons = document.querySelectorAll('.run-tab-btn');
   buttons.forEach(btn => btn.classList.remove('active'));
@@ -67,7 +67,8 @@ function openMediaModal(src, type, caption) {
   } else if (type === 'video') {
     const cleanSrc = src.trim();
     const base = cleanSrc.replace(/\.(mp4|webm)$/i, '');
-    const poster = base === 'new_2' || base === 'new 2' ? 'new_2_poster.jpg' : 
+    const poster = base === 'new_3' || base === 'new 3' ? 'new_3_poster.jpg' :
+                   base === 'new_2' || base === 'new 2' ? 'new_2_poster.jpg' : 
                    base === 'new_1' || base === 'new 1' ? 'new_1_poster.jpg' : '';
 
     modalMediaWrap.innerHTML = `
@@ -138,14 +139,13 @@ window.addEventListener('scroll', () => {
   });
 });
 
-// Ensure initial run visibility on page load
+// Ensure initial run visibility on page load (Run 3 active by default)
 document.addEventListener('DOMContentLoaded', () => {
   const defaultTab = document.querySelector('.run-tab-btn.active');
   if (defaultTab) {
-    // start with run2 active
     const runCards = document.querySelectorAll('.sprint-run-card');
     runCards.forEach(card => {
-      if (card.getAttribute('data-run') === 'run2') {
+      if (card.getAttribute('data-run') === 'run3') {
         card.style.display = 'block';
         const vid = card.querySelector('video');
         if (vid) vid.play().catch(() => {});
