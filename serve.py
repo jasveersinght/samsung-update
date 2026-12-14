@@ -1,15 +1,16 @@
 import http.server
 import os
 import re
-import socketserver
 import sys
 
 PORT = 8085
+
 
 class RangeHTTPRequestHandler(http.server.SimpleHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
 
     def end_headers(self):
+        self.send_header('Accept-Ranges', 'bytes')
         self.send_header('Cache-Control', 'no-cache, no-store, must-revalidate')
         self.send_header('Access-Control-Allow-Origin', '*')
         super().end_headers()
@@ -17,16 +18,13 @@ class RangeHTTPRequestHandler(http.server.SimpleHTTPRequestHandler):
     def send_head(self):
         if 'Range' not in self.headers:
             self.range = None
-            f = super().send_head()
-            if f:
-                self.send_header('Accept-Ranges', 'bytes')
-            return f
-        
+            return super().send_head()
+
         path = self.translate_path(self.path)
         if not os.path.isfile(path):
+            self.range = None
             return super().send_head()
-        
-        f = None
+
         try:
             f = open(path, 'rb')
         except OSError:
@@ -39,12 +37,14 @@ class RangeHTTPRequestHandler(http.server.SimpleHTTPRequestHandler):
         range_header = self.headers.get('Range')
         m = re.match(r'bytes=(\d+)-(\d*)', range_header)
         if not m:
+            f.close()
             self.range = None
             return super().send_head()
 
         start = int(m.group(1))
         end = int(m.group(2)) if m.group(2) else total_length - 1
-        if start >= total_length:
+        end = min(end, total_length - 1)
+        if start >= total_length or start > end:
             self.send_error(http.HTTPStatus.REQUESTED_RANGE_NOT_SATISFIABLE)
             f.close()
             return None
@@ -53,7 +53,6 @@ class RangeHTTPRequestHandler(http.server.SimpleHTTPRequestHandler):
         self.send_header('Content-Type', self.guess_type(path))
         self.send_header('Content-Range', f'bytes {start}-{end}/{total_length}')
         self.send_header('Content-Length', str(end - start + 1))
-        self.send_header('Accept-Ranges', 'bytes')
         self.end_headers()
         f.seek(start)
         self.range = (start, end)
@@ -63,7 +62,7 @@ class RangeHTTPRequestHandler(http.server.SimpleHTTPRequestHandler):
         if not getattr(self, 'range', None):
             try:
                 super().copyfile(source, outputfile)
-            except (ConnectionResetError, BrokenPipeError):
+            except (ConnectionResetError, ConnectionAbortedError, BrokenPipeError):
                 pass
             return
         start, end = self.range
@@ -76,13 +75,18 @@ class RangeHTTPRequestHandler(http.server.SimpleHTTPRequestHandler):
                 break
             try:
                 outputfile.write(data)
-            except (ConnectionResetError, BrokenPipeError):
+            except (ConnectionResetError, ConnectionAbortedError, BrokenPipeError):
                 break
             bytes_to_read -= len(data)
 
+
+class ThreadingRangeServer(http.server.ThreadingHTTPServer):
+    allow_reuse_address = True
+    daemon_threads = True
+
+
 if __name__ == '__main__':
-    socketserver.TCPServer.allow_reuse_address = True
-    with socketserver.TCPServer(("", PORT), RangeHTTPRequestHandler) as httpd:
-        print(f"Serving HTTP on port {PORT} with Range Support (HTTP 206) ...")
+    with ThreadingRangeServer(("", PORT), RangeHTTPRequestHandler) as httpd:
+        print(f"Serving multi-threaded HTTP on port {PORT} with Range Support (HTTP 206) ...")
         sys.stdout.flush()
         httpd.serve_forever()
